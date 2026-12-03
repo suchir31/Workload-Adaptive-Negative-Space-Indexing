@@ -1,0 +1,4 @@
+Source review: tracked files plus handoff documents/examples only.
+Common private-key, AWS access-key, GitHub-token and API-token patterns: no matches.
+No .env, credential directories, native binaries, virtual environment, caches, or generated datasets included.
+This pattern check is not a comprehensive secret-scanner guarantee.

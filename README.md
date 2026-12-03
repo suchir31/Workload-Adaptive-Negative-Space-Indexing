@@ -222,3 +222,11 @@ file invalidation, mutation during streaming, budgets, persistence tampering,
 candidate hulls, adaptive refresh failures, and the CLI. CI builds and tests the
 Python and C++ paths on Linux/macOS. This is the complete local research-system
 scope, not a distributed database or a native DuckDB optimizer extension.
+
+## Team handoff
+
+Suchir's submission starts at [docs/SUCHIR_HANDOFF.md](docs/SUCHIR_HANDOFF.md).
+See [shared interfaces](docs/INTERFACES.md), [core report sections](docs/CORE_REPORT.md),
+[demo runbook](docs/DEMO.md), and [integration gates](docs/INTEGRATION.md).
+Reproduce the hand-calculated selector review with
+`python -m examples.selector_review`. Revised ownership/status is in PROJECT_PLAN.md.

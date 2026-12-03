@@ -1,0 +1,5 @@
+Results: [{'country': 'India', 'product': 'Laptop'}]
+Certificates: 1 Resident index bytes: 458
+Baseline: QueryStats(row_groups_read=2, row_groups_skipped=0, estimated_bytes_skipped=0, row_groups_skipped_by_statistics=0, row_groups_skipped_by_certificates=0, estimated_bytes_read=316, elapsed_seconds=0.05803191600000002, pruning_seconds=3.6583999999950656e-05, read_seconds=0.00027674999999993677)
+CertSkip: QueryStats(row_groups_read=1, row_groups_skipped=1, estimated_bytes_skipped=158, row_groups_skipped_by_statistics=0, row_groups_skipped_by_certificates=1, estimated_bytes_read=158, elapsed_seconds=0.004399874999999942, pruning_seconds=7.19580000000386e-05, read_seconds=4.2125000000003965e-05)
+PASS: identical rows; one verified empty row group skipped.

@@ -62,3 +62,27 @@ Experiments validate row multisets including duplicates, warm up and shuffle
 variants, retain raw timing samples, and report refresh costs separately from
 query latency. These are offline synthetic experiments, not evidence of universal
 speedup or research novelty. Automatic session adaptation is tested separately.
+
+## Revised team allocation and handoff (2026-12-03)
+
+The revised work-distribution PDF supersedes the earlier implication that all
+team deliverables were complete. The implementation above is the starting system;
+team evaluation, competing-baseline work and final integration are separate gates.
+
+| Owner | Remaining ownership | Current evidence/status |
+| --- | --- | --- |
+| Suchir | Core review, interfaces, architecture/selection/correctness report, demo, integration | Local core handoff prepared; see `docs/SUCHIR_HANDOFF.md`. Selector reviewed; report and demo supplied. Publication authorized to main; remote CI remains unverified. |
+| Madhurya | Performance engineering, profiling, configurable experiments, workload-shift traces, fair comparisons, graphs/evaluation | Awaiting owner submission; existing benchmark is a starting point, not evidence of completion of revised assignment. |
+| Krishna | Pair-equality competing baseline, randomized/edge correctness, maintenance metrics, cited related work | Awaiting owner submission; existing tests are a starting point. |
+
+Frozen actual APIs, predicates, identity rules, B0-B3 definitions and metric
+boundaries: [INTERFACES.md](docs/INTERFACES.md). Core report sections:
+[CORE_REPORT.md](docs/CORE_REPORT.md). Demonstration: [DEMO.md](docs/DEMO.md).
+PR review and final merged release requirements: [INTEGRATION.md](docs/INTEGRATION.md).
+
+Base commit is `690c93e`; a live remote check confirmed main matched before
+publication. The user authorized committing and pushing the core-finalization
+handoff to main. The submission archive contains the source and a SHA-256 manifest.
+Teammate merges and successful remote CI are not claimed. Once teammate PRs arrive,
+record URLs, revisions and review results here; run the full gates against the
+final merged revision before declaring release.

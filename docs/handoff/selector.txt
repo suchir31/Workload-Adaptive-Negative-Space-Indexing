@@ -1,0 +1,5 @@
+Initial benefit/byte: A=10, B=6, C=4; select A.
+After A: B adds 100/100=1; C adds 400/100=4; select C.
+Overlap: A,C; unique savings=1400; payload bytes=200/200.
+Frequency: A,B; unique savings=1100 (raw sum=1600 double-counts 500).
+PASS: overlap, budget, redundant proof and deterministic tie checks.

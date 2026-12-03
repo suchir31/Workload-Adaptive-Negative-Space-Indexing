@@ -1,0 +1,7 @@
+Test project /Users/suchir/Documents/projects/certskip/build/core-finalization
+    Start 1: core_tests
+1/1 Test #1: core_tests .......................   Passed    0.16 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.16 sec

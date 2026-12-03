@@ -1,0 +1,11 @@
+Validation date: 2026-12-03 (America/New_York)
+Base commit: 690c93ebbb910b3a9669bfd9fae65023d829a795
+Platform: macOS-26.5.2-arm64-arm-64bit
+Python: 3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]
+pyarrow: 19.0.1
+duckdb: 1.4.5
+pybind11: 2.13.6
+pytest: 8.4.2
+cmake: 4.4.5
+setuptools: 82.0.1
+Compiler: Apple clang version 21.0.0 (clang-2100.1.1.101)

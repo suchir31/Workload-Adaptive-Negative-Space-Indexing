@@ -1,0 +1,12 @@
+Existing runner smoke validation; not a performance evaluation.
+Command: python -m certskip benchmark --repeats 5 --budgets 2048 --groups 4 --group-size 30 --output results/core-handoff-smoke.json
+Exit status: 0
+Seed: 71
+Dataset modes: correlated, independent
+Phases: initial, shifted
+Variants: B0, B1, B2, B3, DuckDB
+Summary rows: 20
+Measured queries validated as full result multisets: 200
+Warmups also validated; excluded from measured count.
+Raw output: benchmark-smoke.json
+Bytes are compressed metadata estimates; timing is local sandbox evidence only.
