@@ -315,3 +315,16 @@ def test_tight_compiled_packing_keeps_budget_and_useful_coverage(data):
         for q in queries:
             assert _rows(execute([data],q,ix).table)==_rows(execute([data],q).table)
 
+
+def test_tight_overlap_packing_keeps_only_positive_marginal_proofs(data):
+    from certskip.optimized import pack
+    queries=[R.of(x=I(i,i+1),y=I(i+3,i+4)) for i in range(15)]+[R.of(x=I(0,3),y=I(3,7))]*3
+    cs,bs,*_=prepare([str(data)],work(*queries))
+    for budget in (2048,4096,8192):
+        ix,ids=pack(cs,bs,budget,fixed_bytes=256,temporary_bytes=128,policy='overlap')
+        assert ix.memory_bytes+256+128<=budget
+        covered=set()
+        for i in ids:  # selection order: each accepted proof adds uncovered benefit
+            new={k for k,v in bs[i].items() if v>0}-covered
+            assert new, (budget,i)
+            covered|=new

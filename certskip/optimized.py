@@ -11,6 +11,8 @@ import os
 import sys
 from time import perf_counter
 
+import duckdb
+
 from . import _native
 from .candidates import generate_candidates
 from .engine import (Certificate, CertificateIndex, BuildResult, BuildStats, Workload,
@@ -345,6 +347,7 @@ class OptimizedCertSkip(CertSkip):
 
     def train(self, workload):
         with self._lock:
+            self._check_open()
             started = perf_counter()
             old = self._optimization
             cs, bs, cache, tokens, metrics = prepare(self.paths, workload,
@@ -431,6 +434,7 @@ class OptimizedCertSkip(CertSkip):
 
     def execute(self, query):
         with self._lock:
+            self._check_open()
             if self._pending >= self.epoch_size:
                 workload = self.workload
                 if self._should_refresh(workload):
@@ -438,7 +442,13 @@ class OptimizedCertSkip(CertSkip):
                 else:
                     self._optimization.skipped = min(self._optimization.skipped + 1, 2**63-1)
                     self._pending = 0
-            result = execute(self.paths, query, self._index)
+            # Same optional session-owned connection as CertSkip; default stays fresh.
+            if self._reuse_connection and self._connection is None:
+                self._connection = duckdb.connect()
+            if self._connection is None:
+                result = execute(self.paths, query, self._index)
+            else:
+                result = execute(self.paths, query, self._index, connection=self._connection)
             self._history.append(query)
             self._pending += 1
             state = self._optimization

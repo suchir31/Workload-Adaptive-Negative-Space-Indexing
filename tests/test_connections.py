@@ -9,7 +9,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from certskip import CertSkip, Interval as I, Region as R, Workload, execute, execute_sql
+from certskip import CertSkip, OptimizedCertSkip, Interval as I, Region as R, Workload, execute, execute_sql
 from certskip import engine
 from certskip.experiments import _rows
 
@@ -35,8 +35,9 @@ def test_borrowed_connection_preserves_relations_and_results(data):
         assert conn.execute('SELECT 1').fetchone() == (1,)
 
 
+@pytest.mark.parametrize('session_cls', [CertSkip, OptimizedCertSkip])
 @pytest.mark.parametrize('reuse', [False, True])
-def test_session_connection_ownership_and_close(data, monkeypatch, reuse):
+def test_session_connection_ownership_and_close(data, monkeypatch, reuse, session_cls):
     original = duckdb.connect
     connections = []
     def connect(*args, **kwargs):
@@ -44,7 +45,7 @@ def test_session_connection_ownership_and_close(data, monkeypatch, reuse):
         connections.append(conn)
         return conn
     monkeypatch.setattr(duckdb, 'connect', connect)
-    s = CertSkip([data], reuse_connection=reuse)
+    s = session_cls([data], reuse_connection=reuse)
     assert not connections  # lazy allocation
     with s:
         assert s.execute(R()).table.num_rows == 5
@@ -158,3 +159,18 @@ def test_cli_module_entrypoint_and_real_benchmark(tmp_path):
         report = json.loads(target.read_text())
         assert len(report['results']) == 20
         assert all(r['sample_count'] == 10 for r in report['results'])
+
+
+def test_optimized_reuse_matches_fresh_across_refreshes(data):
+    """Adaptive default session: reused and fresh connections give identical results/index."""
+    queries = [R.of(x=I.eq(1)), R.of(x=I.eq(99)), R.of(y=I(7, 8)), R.of(x=I(1, 5))] * 6
+    with OptimizedCertSkip([data], memory_budget=8192, epoch_size=4, window_size=8) as fresh, \
+         OptimizedCertSkip([data], memory_budget=8192, epoch_size=4, window_size=8,
+                           reuse_connection=True) as reused:
+        for q in queries:
+            a, b = fresh.execute(q), reused.execute(q)
+            reference = execute_sql([data], 'SELECT * FROM certskip_input WHERE ' + q.sql())
+            assert _rows(a.table) == _rows(b.table) == _rows(reference)
+            assert a.stats.row_groups_skipped == b.stats.row_groups_skipped
+            assert fresh.resident_bytes == reused.resident_bytes <= 8192
+        assert fresh.refresh_count == reused.refresh_count > 0

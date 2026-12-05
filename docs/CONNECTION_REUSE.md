@@ -15,6 +15,10 @@ This fix adds:
   session's typed-query path. The default remains `False` to preserve existing
   behavior and independently benchmark fresh connections.
 - Explicit, idempotent `close()` and context-manager support for `CertSkip`.
+- The same opt-in `reuse_connection=True` for the adaptive `OptimizedCertSkip` session,
+  which previously accepted the flag but ignored it; its `execute()`/`train()` now also
+  refuse a closed session. Results and adaptive decisions are identical with and without
+  reuse ([final validation](experiments/final/validation.json)).
 - Per-query stream unregister/close, including registration and execution failures.
   Borrowed connections use unique relation names and are never closed by CertSkip.
   Caller relations, including `certskip_input`, are preserved. Cleanup errors do not
