@@ -14,4 +14,5 @@ __all__ += ["CertSkip", "BuildStats", "BuildResult", "build_index_report",
             "load_index", "save_index", "load_workload", "save_workload"]
 
 from .optimized import OptimizedCertSkip, CompiledIndex
-__all__ += ["OptimizedCertSkip", "CompiledIndex"]
+from .phase3 import Phase3CertSkip, NativeIndexWrapper, execute_fast
+__all__ += ["OptimizedCertSkip", "CompiledIndex", "Phase3CertSkip", "NativeIndexWrapper", "execute_fast"]

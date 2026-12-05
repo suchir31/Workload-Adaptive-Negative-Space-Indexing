@@ -12,7 +12,7 @@ execute_process(COMMAND "${Python_EXECUTABLE}" -c
 string(REPLACE "\n" ";" ARROW_PATHS "${ARROW_PATHS}")
 list(GET ARROW_PATHS 0 ARROW_INCLUDE)
 list(GET ARROW_PATHS 1 ARROW_LIB)
-pybind11_add_module(_native cpp/bindings.cpp cpp/certificate.cpp cpp/parquet_reader.cpp cpp/pruning.cpp cpp/selector.cpp)
+pybind11_add_module(_native cpp/bindings.cpp cpp/certificate.cpp cpp/fast_engine.cpp cpp/parquet_reader.cpp cpp/pruning.cpp cpp/selector.cpp)
 target_include_directories(_native PRIVATE "${ARROW_INCLUDE}")
 foreach(NAME arrow arrow_python parquet)
     file(GLOB LIBS "${ARROW_LIB}/lib${NAME}.so*" "${ARROW_LIB}/lib${NAME}.*dylib")
