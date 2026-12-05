@@ -97,3 +97,7 @@ def main(argv=None):
     except (ValueError, TypeError, KeyError, OSError, RuntimeError) as error:
         parser.exit(2, "certskip: " + str(error) + "\n")
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

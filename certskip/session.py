@@ -3,6 +3,8 @@ from collections import deque
 from pathlib import Path
 from threading import RLock
 
+import duckdb
+
 from .engine import CertificateIndex, Workload, build_index_report, execute, execute_sql
 
 
@@ -13,10 +15,13 @@ class CertSkip:
     a replacement completely before publishing it. A failed refresh leaves the
     previous index and pending observations intact and raises before execution.
     Calls on one session are serialized; files must still be immutable.
+    Opt in to a lazily owned DuckDB connection for typed queries with
+    reuse_connection=True; call close() or use a with block. SQL fallback and
+    the default fresh-connection behavior remain unchanged.
     """
     def __init__(self, paths, *, memory_budget=10 * 1024 * 1024, epoch_size=1000,
                  window_size=5000, candidate_limit=1000, candidate_strategy="merged",
-                 policy="overlap", batch_size=65536):
+                 policy="overlap", batch_size=65536, reuse_connection=False):
         self.paths = tuple(sorted({str(Path(p).resolve()) for p in paths}))
         if not self.paths:
             raise ValueError("At least one Parquet file is required")
@@ -39,6 +44,31 @@ class CertSkip:
         self._lock = RLock()
         self.last_build = None
         self.refresh_count = 0
+        self._reuse_connection = reuse_connection
+        self._connection = None
+        self._closed = False
+
+    def _check_open(self):
+        if self._closed:
+            raise RuntimeError("CertSkip session is closed")
+
+    def close(self):
+        """Close the owned DuckDB connection. Safe to call more than once."""
+        with self._lock:
+            self._closed = True
+            try:
+                if self._connection is not None:
+                    self._connection.close()
+            finally:
+                self._connection = None
+
+    def __enter__(self):
+        with self._lock:
+            self._check_open()
+            return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
 
     @property
     def index(self):
@@ -55,6 +85,7 @@ class CertSkip:
     def train(self, workload):
         """Build from an explicit workload; subsequent adaptation uses recent queries."""
         with self._lock:
+            self._check_open()
             report = build_index_report(self.paths, workload, **self.options)
             self._index = report.index
             self.last_build = report.stats
@@ -68,9 +99,15 @@ class CertSkip:
 
     def execute(self, query):
         with self._lock:
+            self._check_open()
             if self._pending >= self.epoch_size:
                 self.refresh()
-            result = execute(self.paths, query, self._index)
+            if self._reuse_connection and self._connection is None:
+                self._connection = duckdb.connect()
+            if self._connection is None:
+                result = execute(self.paths, query, self._index)
+            else:
+                result = execute(self.paths, query, self._index, connection=self._connection)
             self._history.append(query)
             self._pending += 1
             return result
@@ -78,4 +115,5 @@ class CertSkip:
     def execute_sql(self, sql):
         """Ordinary DuckDB fallback; unsupported SQL is not learned as a Region."""
         with self._lock:
+            self._check_open()
             return execute_sql(self.paths, sql)

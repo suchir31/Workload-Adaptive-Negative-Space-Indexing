@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import uuid
 from collections import Counter
 from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
@@ -265,12 +266,36 @@ def _read_group(reader, group_id):
     return reader.read_row_group(group_id)
 
 
-def execute(paths, query: Region, index=None, workload=None):
+@contextmanager
+def _registered_stream(connection, stream, name):
+    """Release this query's registration and reader, preserving an execution error."""
+    try:
+        connection.register(name, stream)
+        yield
+    finally:
+        failing = sys.exc_info()[0] is not None
+        cleanup_error = None
+        for cleanup in (lambda: connection.unregister(name), stream.close):
+            try:
+                cleanup()
+            except Exception as error:
+                if cleanup_error is None:
+                    cleanup_error = error
+        if cleanup_error is not None and not failing:
+            raise cleanup_error
+
+
+def execute(paths, query: Region, index=None, workload=None, *, connection=None):
     """Stream surviving row groups to DuckDB after safe ordinary/certificate pruning.
 
     Input buffering is one row group plus DuckDB's own operator buffers. The
     returned output table is materialized. All file snapshots remain open until
     the SQL execution finishes and version checks succeed.
+
+    With connection=None, open and close a fresh DuckDB connection as before.
+    A supplied connection is borrowed, never closed, and must be used serially.
+    Its existing relations are preserved; only our unique stream is unregistered.
+    DuckDB allocations remain outside the certificate-index memory budget.
     """
     started = perf_counter()
     files = sorted({str(Path(p).resolve()) for p in paths})
@@ -311,11 +336,15 @@ def execute(paths, query: Region, index=None, workload=None):
                         yield from table.to_batches(max_chunksize=65536)
                         del table
 
-        stream = pa.RecordBatchReader.from_batches(schema, batches())
-        with duckdb.connect() as connection:
-            connection.register("certskip_input", stream)
-            result = connection.execute(
-                "SELECT * FROM certskip_input WHERE " + query.sql()).fetch_arrow_table().cast(schema)
+        # Connection/stream cleanup finishes before snapshot validation. A borrowed
+        # connection is deliberately not entered as a context manager (that closes it).
+        with ExitStack() as query_stack:
+            conn = connection if connection is not None else query_stack.enter_context(duckdb.connect())
+            name = "certskip_input" if connection is None else "_certskip_" + uuid.uuid4().hex
+            stream = pa.RecordBatchReader.from_batches(schema, batches())
+            with _registered_stream(conn, stream, name):
+                result = conn.execute(
+                    'SELECT * FROM "' + name + '" WHERE ' + query.sql()).fetch_arrow_table().cast(schema)
     if workload is not None:
         workload.observe(query)
     return QueryResult(result, QueryStats(
