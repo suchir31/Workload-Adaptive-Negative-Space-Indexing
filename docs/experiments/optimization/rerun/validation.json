@@ -1,0 +1,11 @@
+{
+  "checked_queries": 52800,
+  "final_checked_queries": 43200,
+  "cases": 9,
+  "repeats": 3,
+  "all_correct": true,
+  "all_charged_budgets_pass": true,
+  "complete_400_query_streams": true,
+  "static_pruning_matches_historical": true,
+  "query_history_asserted_before_every_query": true
+}

@@ -1,0 +1,33 @@
+         10451166 function calls (8012035 primitive calls) in 1.030 seconds
+
+   Ordered by: cumulative time
+   List reduced from 92 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.092    1.092 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:299(train)
+        1    0.001    0.001    1.078    1.078 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:189(pack)
+      849    0.297    0.000    0.795    0.001 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:62(__init__)
+2745048/915016    0.156    0.000    0.310    0.000 {built-in method builtins.hash}
+341053/882    0.137    0.000    0.280    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:21(resident_size)
+      875    0.001    0.000    0.279    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:71(memory_bytes)
+47363/1833    0.012    0.000    0.278    0.000 {built-in method builtins.sum}
+158341/1837    0.024    0.000    0.277    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:34(<genexpr>)
+72461/5567    0.006    0.000    0.275    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:36(<genexpr>)
+   458942    0.035    0.000    0.223    0.000 {method 'get' of 'dict' objects}
+  1830032    0.154    0.000    0.198    0.000 <string>:2(__hash__)
+   367279    0.041    0.000    0.041    0.000 {built-in method builtins.getattr}
+   913060    0.038    0.000    0.038    0.000 {method 'setdefault' of 'dict' objects}
+  1366710    0.038    0.000    0.038    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:67(<genexpr>)
+   435124    0.018    0.000    0.018    0.000 {built-in method builtins.isinstance}
+   455455    0.016    0.000    0.016    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:216(<genexpr>)
+   229144    0.014    0.000    0.014    0.000 {built-in method sys.getsizeof}
+   570197    0.014    0.000    0.014    0.000 {built-in method builtins.id}
+        1    0.000    0.000    0.011    0.011 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:119(prepare)
+      100    0.001    0.000    0.009    0.000 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:156(<listcomp>)
+   229144    0.009    0.000    0.009    0.000 {method 'add' of 'set' objects}
+     1200    0.005    0.000    0.008    0.000 /Users/suchir/Documents/projects/certskip/certskip/engine.py:132(_stats_exclude)
+        1    0.001    0.001    0.006    0.006 /Users/suchir/Documents/projects/certskip/certskip/optimized.py:168(compiled_certificate_costs)
+   183668    0.005    0.000    0.005    0.000 {built-in method builtins.hasattr}
+     1200    0.002    0.000    0.002    0.000 /Users/suchir/Documents/projects/certskip/certskip/engine.py:137(<dictcomp>)
+
+

@@ -1,0 +1,22 @@
+[
+  {
+    "budget": 32768,
+    "pairs_verified": 0,
+    "pairs_reused": 1200,
+    "cache_bytes": 4311,
+    "index_bytes": 11219,
+    "resident_bytes": 15973,
+    "selected": 320,
+    "profiled_selection_seconds": 0.007489458000000004
+  },
+  {
+    "budget": 98304,
+    "pairs_verified": 0,
+    "pairs_reused": 1200,
+    "cache_bytes": 4311,
+    "index_bytes": 11219,
+    "resident_bytes": 15973,
+    "selected": 320,
+    "profiled_selection_seconds": 0.007455250000000024
+  }
+]
