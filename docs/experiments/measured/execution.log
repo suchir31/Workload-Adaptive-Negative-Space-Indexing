@@ -1,0 +1,53 @@
+Preparing high_overlap
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+high_overlap selector budget 34815 complete
+high_overlap selector budget 86929 complete
+high_overlap selector budget 173785 complete
+high_overlap online repetition 1 query 100
+high_overlap online repetition 1 query 200
+high_overlap online repetition 1 query 300
+high_overlap online repetition 1 query 400
+high_overlap online repetition 2 query 100
+high_overlap online repetition 2 query 200
+high_overlap online repetition 2 query 300
+high_overlap online repetition 2 query 400
+high_overlap online repetition 3 query 100
+high_overlap online repetition 3 query 200
+high_overlap online repetition 3 query 300
+high_overlap online repetition 3 query 400
+Preparing low_overlap
+low_overlap selector budget 34687 complete
+low_overlap selector budget 86609 complete
+low_overlap selector budget 173145 complete
+low_overlap online repetition 1 query 100
+low_overlap online repetition 1 query 200
+low_overlap online repetition 1 query 300
+low_overlap online repetition 1 query 400
+low_overlap online repetition 2 query 100
+low_overlap online repetition 2 query 200
+low_overlap online repetition 2 query 300
+low_overlap online repetition 2 query 400
+low_overlap online repetition 3 query 100
+low_overlap online repetition 3 query 200
+low_overlap online repetition 3 query 300
+low_overlap online repetition 3 query 400
+Preparing random
+random selector budget 42781 complete
+random selector budget 106843 complete
+random selector budget 213613 complete
+random online repetition 1 query 100
+random online repetition 1 query 200
+random online repetition 1 query 300
+random online repetition 1 query 400
+random online repetition 2 query 100
+random online repetition 2 query 200
+random online repetition 2 query 300
+random online repetition 2 query 400
+random online repetition 3 query 100
+random online repetition 3 query 200
+random online repetition 3 query 300
+random online repetition 3 query 400
+Finished in 259.072366459 seconds: /Users/suchir/Documents/projects/certskip/results/selection-study

@@ -1,0 +1,27 @@
+{
+  "timed_results_checked": 9144,
+  "failed_result_comparisons": 0,
+  "csv_rows": {
+    "refreshes.csv": 171,
+    "adaptation.csv": 7200,
+    "query_summary.csv": 27,
+    "references.csv": 102,
+    "optimal.csv": 6,
+    "candidates.csv": 1920,
+    "queries.csv": 1944,
+    "adaptation_blocks.csv": 360,
+    "recovery.csv": 9,
+    "selection.csv": 54
+  },
+  "all_index_budgets_pass": true,
+  "all_row_group_counts_pass": true,
+  "session_history_asserted_before_every_query": true,
+  "latest_observation_always_before_refresh_query": true,
+  "base_git_commit": "98f1dd1881f62518f93c60c362717257ec84cdce",
+  "measurement_run": "Final complete run; no tests executed concurrently. Earlier validation run discarded in full; no workload or seed tuning.",
+  "source_sha256": {
+    "examples/selection_experiments.py": "b72fb5970919e3d102990a693ec62454ef14db9397b922e3d25c1f01d1bd5784",
+    "examples/analyze_selection.py": "0ff6144c55ff2a44c67c57793365679f884113284c26945cd4c9e35aab809f92",
+    "tests/test_selection_experiments.py": "782373277c0689cdfd183cd09405ab2a35d09aadb07aebf1755a5aa1e5f8f968"
+  }
+}
