@@ -185,5 +185,26 @@ PYBIND11_MODULE(_native, m) {
             if (!wrapped) throw py::error_already_set();
             return py::make_tuple(py::reinterpret_steal<py::object>(wrapped), res.second);
         }, py::arg("path"), py::arg("version"), py::arg("query"),
-           py::arg("index") = nullptr, py::arg("use_threads") = true);
+           py::arg("index") = nullptr, py::arg("use_threads") = true)
+        .def("plan_indexed", [](Reader& reader, const std::string& path, py::tuple ver,
+                                py::dict q, const NativeCompiledIndex* index) {
+            auto v = version_from_tuple(ver);
+            auto reg = region(q);
+            std::vector<int> surviving;
+            ExecuteStats st;
+            { py::gil_scoped_release release; st = reader.plan_groups(path, v, reg, index, surviving); }
+            return py::make_tuple(surviving, st);
+        }, py::arg("path"), py::arg("version"), py::arg("query"), py::arg("index") = nullptr)
+        .def("execute_selected", [](Reader& reader, const std::vector<int>& groups, py::dict q,
+                                    bool take_materialize, bool batched, bool use_threads,
+                                    bool sparse_decode) {
+            auto reg = region(q);
+            std::pair<std::shared_ptr<arrow::Table>, ExecuteStats> res;
+            { py::gil_scoped_release release;
+              res = reader.execute_selected(groups, reg, take_materialize, batched, use_threads, sparse_decode); }
+            auto* wrapped = arrow::py::wrap_table(res.first);
+            if (!wrapped) throw py::error_already_set();
+            return py::make_tuple(py::reinterpret_steal<py::object>(wrapped), res.second);
+        }, py::arg("groups"), py::arg("query"), py::arg("take_materialize") = true,
+           py::arg("batched") = true, py::arg("use_threads") = true, py::arg("sparse_decode") = true);
 }

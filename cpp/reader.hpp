@@ -37,6 +37,19 @@ public:
         const std::string& path, const FileVersion& version,
         const Region& query, const NativeCompiledIndex* index, bool use_threads = true);
     size_t metadata_memory_bytes();
+
+    // Planning only: stats + certificate pruning, no data read. Fills `surviving`.
+    ExecuteStats plan_groups(const std::string& path, const FileVersion& version,
+                             const Region& query, const NativeCompiledIndex* index,
+                             std::vector<int>& surviving);
+    // Reads only `groups`. take_materialize: predicate columns first, then Take() just the
+    // matching rows of the other columns (no per-group combine/copy). batched=false reads
+    // each row group with its own call (ablation baseline for batched reading).
+    // sparse_decode: for flat int32/int64/float/double columns, decode only matching rows
+    // with Parquet Skip()/ReadBatch() instead of materializing whole column chunks.
+    std::pair<std::shared_ptr<arrow::Table>, ExecuteStats> execute_selected(
+        const std::vector<int>& groups, const Region& query, bool take_materialize = true,
+        bool batched = true, bool use_threads = true, bool sparse_decode = true);
 };
 std::vector<bool> verify_batch(const arrow::RecordBatch& batch, const std::vector<Region>& regions);
 }

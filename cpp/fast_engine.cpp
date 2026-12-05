@@ -1,6 +1,8 @@
 #include "reader.hpp"
 #include <arrow/compute/api_vector.h>
 #include <arrow/util/bit_util.h>
+#include <arrow/util/parallel.h>
+#include <parquet/column_reader.h>
 #include <parquet/file_reader.h>
 #include <parquet/metadata.h>
 #include <parquet/schema.h>
@@ -1073,6 +1075,315 @@ std::pair<std::shared_ptr<arrow::Table>, ExecuteStats> Reader::execute_indexed(
     stats.filter_seconds = std::chrono::duration<double>(t4 - t3).count() +
                            std::chrono::duration<double>(t7 - t6).count();
     return {final_table, stats};
+}
+
+ExecuteStats Reader::plan_groups(const std::string& path, const FileVersion& version,
+                                 const Region& query, const NativeCompiledIndex* index,
+                                 std::vector<int>& surviving) {
+    auto t0 = std::chrono::steady_clock::now();
+    ensure_stats_cache();
+    int n = stats_cache_.num_row_groups;
+    CompiledRegion cq = compile_region(query);
+    std::vector<uint8_t> cert_mask;
+    if (index != nullptr) index->fill_matching_mask(path, version, cq, n, cert_mask);
+    else cert_mask.assign(n, 0);
+    std::vector<bool> ordinary = stats_exclude_mask(query);
+    surviving.clear();
+    surviving.reserve(n);
+    ExecuteStats stats;
+    for (int g = 0; g < n; ++g) {
+        int64_t gbytes = stats_cache_.group_compressed_bytes[g];
+        bool ord = ordinary[g];
+        bool cert = !ord && cert_mask[g];
+        if (ord || cert) {
+            stats.row_groups_skipped += 1;
+            stats.row_groups_skipped_by_statistics += ord ? 1 : 0;
+            stats.row_groups_skipped_by_certificates += cert ? 1 : 0;
+            stats.estimated_bytes_skipped += gbytes;
+        } else {
+            surviving.push_back(g);
+            stats.row_groups_read += 1;
+            stats.estimated_bytes_read += gbytes;
+        }
+    }
+    stats.planning_seconds =
+        std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    return stats;
+}
+
+namespace {
+// One batched call, or one call per row group (the ablation baseline), for a column subset.
+std::shared_ptr<arrow::Table> read_groups(parquet::arrow::FileReader& reader,
+                                          const std::vector<int>& groups,
+                                          const std::vector<int>* cols, bool batched) {
+    std::shared_ptr<arrow::Table> out;
+    if (batched) {
+        if (cols) check(reader.ReadRowGroups(groups, *cols, &out));
+        else check(reader.ReadRowGroups(groups, &out));
+        return out;
+    }
+    std::vector<std::shared_ptr<arrow::Table>> parts;
+    parts.reserve(groups.size());
+    for (int g : groups) {
+        std::shared_ptr<arrow::Table> part;
+        if (cols) check(reader.ReadRowGroup(g, *cols, &part));
+        else check(reader.ReadRowGroup(g, &part));
+        parts.push_back(std::move(part));
+    }
+    return take(arrow::ConcatenateTables(parts));
+}
+
+// Evaluate the conjunction over a (chunked) column without combining chunks.
+void eval_term_chunked(const arrow::ChunkedArray& col, const CompiledBound& b,
+                       std::vector<uint8_t>& keep) {
+    if (col.num_chunks() == 1) {
+        apply_term_filter(*col.chunk(0), b, keep, col.length());
+        return;
+    }
+    std::vector<uint8_t> local;
+    int64_t off = 0;
+    for (const auto& chunk : col.chunks()) {
+        int64_t len = chunk->length();
+        local.assign(keep.begin() + off, keep.begin() + off + len);
+        apply_term_filter(*chunk, b, local, len);
+        std::copy(local.begin(), local.end(), keep.begin() + off);
+        off += len;
+    }
+}
+// Take ascending row indices from each column chunk-by-chunk. arrow::compute::Take on a
+// chunked input concatenates every chunk first, which would copy all decoded columns.
+std::shared_ptr<arrow::Table> take_sorted(const std::shared_ptr<arrow::Table>& table,
+                                          const std::vector<int64_t>& idx) {
+    std::vector<std::shared_ptr<arrow::ChunkedArray>> cols;
+    cols.reserve(table->num_columns());
+    for (int c = 0; c < table->num_columns(); ++c) {
+        const auto& col = table->column(c);
+        std::vector<std::shared_ptr<arrow::Array>> out;
+        size_t k = 0;
+        int64_t base = 0;
+        for (const auto& chunk : col->chunks()) {
+            int64_t len = chunk->length();
+            arrow::Int64Builder local;
+            while (k < idx.size() && idx[k] < base + len) check(local.Append(idx[k++] - base));
+            if (local.length() > 0) {
+                std::shared_ptr<arrow::Array> li;
+                check(local.Finish(&li));
+                out.push_back(take(arrow::compute::Take(*chunk, *li)));
+            }
+            base += len;
+        }
+        if (out.empty()) out.push_back(take(arrow::MakeEmptyArray(col->type())));
+        cols.push_back(std::make_shared<arrow::ChunkedArray>(std::move(out), col->type()));
+    }
+    return arrow::Table::Make(table->schema(), cols, static_cast<int64_t>(idx.size()));
+}
+
+// Columns whose Arrow type is exactly the Parquet physical type need no conversion, so
+// their matching rows can be decoded directly with Skip()/ReadBatch().
+enum class Prim { NONE, I32, I64, F32, F64 };
+Prim sparse_kind(const parquet::ColumnDescriptor* d, const arrow::DataType& t) {
+    if (d->max_repetition_level() != 0 || d->max_definition_level() > 1) return Prim::NONE;
+    switch (d->physical_type()) {
+        case parquet::Type::INT64: return t.id() == arrow::Type::INT64 ? Prim::I64 : Prim::NONE;
+        case parquet::Type::INT32: return t.id() == arrow::Type::INT32 ? Prim::I32 : Prim::NONE;
+        case parquet::Type::DOUBLE: return t.id() == arrow::Type::DOUBLE ? Prim::F64 : Prim::NONE;
+        case parquet::Type::FLOAT: return t.id() == arrow::Type::FLOAT ? Prim::F32 : Prim::NONE;
+        default: return Prim::NONE;
+    }
+}
+
+struct SparseOut {
+    std::vector<uint8_t> bytes;  // packed values of the column's C type
+    std::vector<uint8_t> valid;
+};
+
+template <typename PT>
+void sparse_read(parquet::ColumnReader* base, const std::vector<int64_t>& rows, int16_t max_def,
+                 SparseOut& out) {
+    using CT = typename PT::c_type;
+    auto* r = static_cast<parquet::TypedColumnReader<PT>*>(base);
+    out.bytes.resize(rows.size() * sizeof(CT));
+    out.valid.resize(rows.size());
+    auto* dst = reinterpret_cast<CT*>(out.bytes.data());
+    int64_t cur = 0;
+    for (size_t k = 0; k < rows.size(); ++k) {
+        int64_t gap = rows[k] - cur;
+        if (gap > 0 && r->Skip(gap) != gap) throw std::runtime_error("Parquet column ended early");
+        int16_t def = max_def;
+        CT v{};
+        int64_t values = 0;
+        if (r->ReadBatch(1, max_def > 0 ? &def : nullptr, nullptr, &v, &values) != 1)
+            throw std::runtime_error("Parquet column ended early");
+        bool ok = max_def == 0 || def == max_def;
+        dst[k] = ok ? v : CT{};
+        out.valid[k] = ok ? 1 : 0;
+        cur = rows[k] + 1;
+    }
+}
+
+template <typename AT>
+std::shared_ptr<arrow::ChunkedArray> assemble(const std::vector<SparseOut>& parts) {
+    using CT = typename AT::c_type;
+    arrow::NumericBuilder<AT> b;
+    for (const auto& p : parts) {
+        auto n = static_cast<int64_t>(p.valid.size());
+        if (n) check(b.AppendValues(reinterpret_cast<const CT*>(p.bytes.data()), n, p.valid.data()));
+    }
+    std::shared_ptr<arrow::Array> a;
+    check(b.Finish(&a));
+    return std::make_shared<arrow::ChunkedArray>(a);
+}
+}  // namespace
+
+std::pair<std::shared_ptr<arrow::Table>, ExecuteStats> Reader::execute_selected(
+    const std::vector<int>& groups, const Region& query, bool take_materialize,
+    bool batched, bool use_threads, bool sparse_decode) {
+    using clk = std::chrono::steady_clock;
+    ensure_stats_cache();
+    ExecuteStats stats;
+    if (groups.empty()) return {take(arrow::Table::MakeEmpty(schema_)), stats};
+    for (int g : groups)
+        if (g < 0 || g >= stats_cache_.num_row_groups) throw std::invalid_argument("Invalid row group");
+    reader_->set_use_threads(use_threads);
+    CompiledRegion cq = compile_region(query);
+
+    const auto* pq_schema = reader_->parquet_reader()->metadata()->schema();
+    bool flat = take_materialize && !cq.empty() && pq_schema->num_columns() == schema_->num_fields();
+    for (int i = 0; flat && i < schema_->num_fields(); ++i)
+        if (pq_schema->Column(i)->path()->ToDotString() != schema_->field(i)->name()) flat = false;
+
+    auto t0 = clk::now();
+    if (!flat) {  // nested schema, empty query, or take disabled: read everything, then filter
+        auto table = read_groups(*reader_, groups, nullptr, batched);
+        auto t1 = clk::now();
+        if (!cq.empty() && table->num_rows() > 0) table = filter_arrow_table(table, cq);
+        stats.read_seconds = std::chrono::duration<double>(t1 - t0).count();
+        stats.filter_seconds = std::chrono::duration<double>(clk::now() - t1).count();
+        return {table, stats};
+    }
+
+    std::vector<int> pred_cols, other_cols;
+    std::vector<bool> is_pred(schema_->num_fields(), false);
+    for (const auto& t : cq) {
+        int idx = schema_->GetFieldIndex(t.name);
+        if (idx < 0) throw std::invalid_argument("Unknown or ambiguous column: " + t.name);
+        is_pred[idx] = true;
+    }
+    for (int i = 0; i < schema_->num_fields(); ++i) (is_pred[i] ? pred_cols : other_cols).push_back(i);
+
+    auto pred_table = read_groups(*reader_, groups, &pred_cols, batched);
+    auto t1 = clk::now();
+    int64_t total = pred_table->num_rows();
+    std::vector<std::shared_ptr<arrow::ChunkedArray>> term_cols;
+    for (const auto& term : cq) {
+        // Columns in pred_table appear in schema order; look up by name.
+        auto col = pred_table->GetColumnByName(term.name);
+        if (!col) throw std::invalid_argument("Unknown or ambiguous column: " + term.name);
+        term_cols.push_back(col);
+    }
+    // Evaluate each row group's slice in parallel (zero-copy slices), keeping local hit rows.
+    std::vector<int64_t> starts(groups.size());
+    int64_t start = 0;
+    for (size_t i = 0; i < groups.size(); ++i) { starts[i] = start; start += stats_cache_.group_num_rows[groups[i]]; }
+    if (start != total) throw std::runtime_error("Row-group row counts disagree with read data");
+    std::vector<std::vector<int64_t>> local_hits(groups.size());
+    check(arrow::internal::OptionalParallelFor(use_threads, static_cast<int>(groups.size()), [&](int i) {
+        int64_t gn = stats_cache_.group_num_rows[groups[i]];
+        std::vector<uint8_t> keep(static_cast<size_t>(gn), 1);
+        try {
+            for (size_t t = 0; t < cq.size(); ++t)
+                eval_term_chunked(*term_cols[t]->Slice(starts[i], gn), cq[t].bound, keep);
+        } catch (const std::exception& e) {
+            return arrow::Status::Invalid(e.what());
+        }
+        for (int64_t r = 0; r < gn; ++r) if (keep[r]) local_hits[i].push_back(r);
+        return arrow::Status::OK();
+    }));
+
+    // Matching rows -> indices into pred_table, and into the table of groups that have matches.
+    std::vector<int64_t> pred_idx, other_idx;
+    std::vector<int> hit_groups;
+    std::vector<std::vector<int64_t>> hit_rows;  // local row numbers within each hit group
+    int64_t other_start = 0;
+    for (size_t i = 0; i < groups.size(); ++i) {
+        if (local_hits[i].empty()) continue;
+        for (int64_t r : local_hits[i]) { pred_idx.push_back(starts[i] + r); other_idx.push_back(other_start + r); }
+        hit_groups.push_back(groups[i]);
+        hit_rows.push_back(std::move(local_hits[i]));
+        other_start += stats_cache_.group_num_rows[groups[i]];
+    }
+    auto t2 = clk::now();
+
+    std::shared_ptr<arrow::Table> pred_final = take_sorted(pred_table, pred_idx);
+    std::vector<std::shared_ptr<arrow::ChunkedArray>> cols(schema_->num_fields());
+    for (size_t i = 0; i < pred_cols.size(); ++i) cols[pred_cols[i]] = pred_final->column(static_cast<int>(i));
+    double other_read = 0.0;
+    if (!other_cols.empty()) {
+        if (hit_groups.empty()) {
+            for (int c : other_cols) cols[c] = std::make_shared<arrow::ChunkedArray>(
+                std::vector<std::shared_ptr<arrow::Array>>{take(arrow::MakeEmptyArray(schema_->field(c)->type()))},
+                schema_->field(c)->type());
+        } else {
+            auto t3 = clk::now();
+            std::vector<int> dense_cols, sparse_cols;
+            std::vector<Prim> kinds;
+            for (int c : other_cols) {
+                Prim k = sparse_decode ? sparse_kind(pq_schema->Column(c), *schema_->field(c)->type()) : Prim::NONE;
+                if (k == Prim::NONE) dense_cols.push_back(c);
+                else { sparse_cols.push_back(c); kinds.push_back(k); }
+            }
+            if (!sparse_cols.empty()) {
+                auto* pf = reader_->parquet_reader();
+                int ng = static_cast<int>(hit_groups.size());
+                int nc = static_cast<int>(sparse_cols.size());
+                std::vector<SparseOut> outs(static_cast<size_t>(ng) * nc);
+                check(arrow::internal::OptionalParallelFor(use_threads, ng * nc, [&](int task) {
+                    int gi = task / nc, ci = task % nc;
+                    try {
+                        auto rg = pf->RowGroup(hit_groups[gi]);
+                        auto col = rg->Column(sparse_cols[ci]);
+                        int16_t max_def = pq_schema->Column(sparse_cols[ci])->max_definition_level();
+                        auto& out = outs[static_cast<size_t>(task)];
+                        switch (kinds[ci]) {
+                            case Prim::I64: sparse_read<parquet::Int64Type>(col.get(), hit_rows[gi], max_def, out); break;
+                            case Prim::I32: sparse_read<parquet::Int32Type>(col.get(), hit_rows[gi], max_def, out); break;
+                            case Prim::F64: sparse_read<parquet::DoubleType>(col.get(), hit_rows[gi], max_def, out); break;
+                            case Prim::F32: sparse_read<parquet::FloatType>(col.get(), hit_rows[gi], max_def, out); break;
+                            default: break;
+                        }
+                    } catch (const std::exception& e) {
+                        return arrow::Status::IOError(e.what());
+                    }
+                    return arrow::Status::OK();
+                }));
+                for (int ci = 0; ci < nc; ++ci) {
+                    std::vector<SparseOut> parts;
+                    parts.reserve(ng);
+                    for (int gi = 0; gi < ng; ++gi) parts.push_back(std::move(outs[static_cast<size_t>(gi) * nc + ci]));
+                    std::shared_ptr<arrow::ChunkedArray> arr;
+                    switch (kinds[ci]) {
+                        case Prim::I64: arr = assemble<arrow::Int64Type>(parts); break;
+                        case Prim::I32: arr = assemble<arrow::Int32Type>(parts); break;
+                        case Prim::F64: arr = assemble<arrow::DoubleType>(parts); break;
+                        case Prim::F32: arr = assemble<arrow::FloatType>(parts); break;
+                        default: break;
+                    }
+                    cols[sparse_cols[ci]] = arr;
+                }
+            }
+            if (!dense_cols.empty()) {
+                auto dense = take_sorted(read_groups(*reader_, hit_groups, &dense_cols, batched), other_idx);
+                for (size_t i = 0; i < dense_cols.size(); ++i) cols[dense_cols[i]] = dense->column(static_cast<int>(i));
+            }
+            other_read = std::chrono::duration<double>(clk::now() - t3).count();
+        }
+    }
+    auto result = arrow::Table::Make(schema_, cols, static_cast<int64_t>(pred_idx.size()));
+    double elapsed = std::chrono::duration<double>(clk::now() - t0).count();
+    stats.read_seconds = std::chrono::duration<double>(t1 - t0).count() + other_read;
+    stats.filter_seconds = elapsed - stats.read_seconds;
+    (void)t2;
+    return {result, stats};
 }
 
 size_t Reader::metadata_memory_bytes() {
