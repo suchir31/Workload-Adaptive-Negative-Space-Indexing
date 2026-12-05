@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 project(certskip LANGUAGES CXX)
+# The module is written into certskip/ in place; an unoptimized default build silently
+# replaces the fast extension, so default to Release unless a type is requested.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
