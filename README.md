@@ -276,6 +276,30 @@ See the [optimization protocol](docs/experiments/optimization/PROTOCOL.md) and
 [findings](docs/experiments/optimization/FINDINGS.md), and the
 [adaptive packing before-versus-after rerun](docs/experiments/optimization/BEFORE_AFTER.md).
 
+## Fast execution and automatic DuckDB bypass
+
+`Phase3CertSkip` and `execute_fast` read predicate columns first. They then decode
+only the matching rows of the other columns, and send scans that certificates cannot
+prune to DuckDB:
+
+```python
+from certskip.phase3 import Phase3CertSkip, BypassPolicy
+
+with Phase3CertSkip(files, memory_budget=98304, candidate_strategy="queries") as s:
+    s.train(training)
+    r = s.execute(query)
+    print(r.stats.execution_path, r.stats.path_reason)  # e.g. certskip_native pruning_pays
+```
+
+Each switch can be turned off independently: `late_materialize`, `sparse_decode`,
+`batched`, and `bypass` (`True`, `False` or a `BypassPolicy`). Turning all four off
+reproduces the previous engine. With the same-run controls, 1 GB with coverage fell
+from 48.9 ms to 23.0 ms, against DuckDB's 36.3 ms. Unprunable 1 GB scans fell from
+101.4 ms to 40.9 ms, against DuckDB's 37.5 ms.
+
+See [the report and benchmark commands](docs/experiments/performance/REPORT.md) and
+[the changes](docs/experiments/performance/CHANGES.md).
+
 ## Final results
 
 The consolidated findings for the core (selection, compiled lookup, memory accounting,

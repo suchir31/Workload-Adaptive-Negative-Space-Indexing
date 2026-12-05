@@ -18,6 +18,7 @@ reuse commands for Madhurya are in [CONNECTION_REUSE.md](CONNECTION_REUSE.md).
 | Core report sections | `CORE_REPORT.md`: architecture, selection, invariant and limitations, ready to incorporate into the joint report. |
 | Core demonstration | `DEMO.md` plus `examples/demo.py`: asserts identical result multisets, two baseline reads versus one indexed read, and one certificate skip. |
 | Prepare integration | `INTEGRATION.md` gives owner-specific review criteria and final validation commands; PROJECT_PLAN.md records revised allocation. |
+| Execution optimizations | `experiments/performance/REPORT.md`: late materialization, sparse decoding, batched reads and cost-aware DuckDB bypass, each switchable; same-run before/after results and benchmark commands for Madhurya. |
 
 The core selector required no algorithm change based on this review. Demo
 assertions and a separate selector demonstration were added; CI now runs the
