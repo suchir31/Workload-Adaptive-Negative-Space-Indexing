@@ -9,6 +9,11 @@ Version 0.3 includes automatic adaptation, bounded candidate generation, batched
 native verification, overlap-aware selection, safe persistence, a CLI, and
 reproducible B0–B3 experiments. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for scope.
 
+**Final recommended implementation: `Phase3CertSkip`** (`certskip-final-v1.0`). For the
+final evaluation, start with [HANDOVER.md](HANDOVER.md). It covers install, datasets,
+benchmark commands and results. `CertSkip` and `OptimizedCertSkip` are kept unchanged
+so historical results can be reproduced.
+
 ## Install
 
 Python 3.9–3.13, a C++20 compiler, and macOS 12+ or Linux are required. PyArrow

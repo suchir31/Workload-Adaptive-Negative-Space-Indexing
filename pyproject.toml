@@ -13,7 +13,7 @@ dependencies = ["duckdb>=1.1,<2", "pyarrow==19.0.1"]
 certskip = "certskip.cli:main"
 
 [project.optional-dependencies]
-test = ["pytest>=8,<9"]
+test = ["pytest>=8,<9", "numpy>=1.24"]
 plot = ["matplotlib>=3.7,<4"]
 
 [tool.setuptools.packages.find]
