@@ -8,6 +8,7 @@ from pathlib import Path
 from threading import RLock
 from time import perf_counter
 
+import duckdb
 import pyarrow as pa
 
 from . import _native
@@ -463,6 +464,81 @@ def pack_phase3(
         return ix, selected
 
 
+@dataclass(frozen=True)
+class FastQueryStats(QueryStats):
+    """QueryStats plus which execution path ran and why (for bypass auditing)."""
+    execution_path: str = "certskip_native"
+    path_reason: str = ""
+    decision_seconds: float = 0.0
+    # Row groups certificates would skip under the plan, even if DuckDB executed it.
+    planned_certificate_skips: int = 0
+
+
+@dataclass(frozen=True)
+class BypassPolicy:
+    """Cost-aware, per-query choice between certificate execution and native DuckDB.
+
+    Planning (statistics + certificate lookup) runs first and reads no data. Each path is
+    estimated from the compressed bytes it must scan: CertSkip reads only surviving row
+    groups; DuckDB scans every group its own min/max statistics keep. Defaults are
+    throughputs measured on the Phase 3 synthetic and NYC Taxi files (Apple M-series,
+    cached; docs/experiments/performance/REPORT.md). They are estimates, not guarantees;
+    re-measure on other hardware.
+    """
+    enabled: bool = True
+    native_bytes_per_second: float = 22e9
+    duckdb_bytes_per_second: float = 30e9
+    # Opening a connection and registering the view when none is supplied.
+    fresh_connection_seconds: float = 0.005
+    # Below this scan size DuckDB's fixed costs exceed any per-byte advantage (measured).
+    min_bypass_bytes: int = 256 * 1024 * 1024
+
+    def estimate(self, scan_bytes, surviving_bytes, has_connection):
+        native = surviving_bytes / self.native_bytes_per_second
+        duck = scan_bytes / self.duckdb_bytes_per_second
+        if not has_connection:
+            duck += self.fresh_connection_seconds
+        return native, duck
+
+    def choose(self, total_bytes, stats_skipped_bytes, surviving_bytes, cert_skipped_bytes,
+               has_connection):
+        """Return (execution_path, reason)."""
+        if not self.enabled:
+            return "certskip_native", "bypass_disabled"
+        scan = max(total_bytes - stats_skipped_bytes, 0)
+        if scan < self.min_bypass_bytes:
+            return "certskip_native", "below_bypass_size"
+        native, duck = self.estimate(scan, surviving_bytes, has_connection)
+        if native <= duck:
+            return "certskip_native", "pruning_pays" if cert_skipped_bytes else "native_scan_cheaper"
+        return "duckdb", "no_certificate_coverage" if cert_skipped_bytes == 0 else "insufficient_pruning"
+
+
+def _duckdb_execute(files, query, schema, connection):
+    sql = "SELECT * FROM certskip_input WHERE " + query.sql() if query.terms else "SELECT * FROM certskip_input"
+    own = connection is None
+    conn = duckdb.connect() if own else connection
+    name = "certskip_input"
+    try:
+        if own:
+            conn.read_parquet(files).create_view(name)
+            table = conn.execute(sql).fetch_arrow_table()
+        else:
+            # Borrowed connection: unique view name, never touch the caller's relations.
+            name = f"certskip_bypass_{id(files)}_{os.getpid()}"
+            conn.read_parquet(files).create_view(name, replace=True)
+            try:
+                table = conn.execute(sql.replace("FROM certskip_input", f"FROM {name}", 1)).fetch_arrow_table()
+            finally:
+                conn.execute(f"DROP VIEW IF EXISTS {name}")
+    finally:
+        if own:
+            conn.close()
+    if schema is not None and not table.schema.equals(schema):
+        table = table.cast(schema)
+    return table
+
+
 def execute_fast(
     paths,
     query: Region,
@@ -473,11 +549,31 @@ def execute_fast(
     nocache=False,
     use_threads=True,
     native_exec=True,
+    late_materialize=True,
+    sparse_decode=True,
+    batched=True,
+    bypass=None,
+    connection=None,
 ):
-    """Execute query using C++ stats pruning, compiled bitmap lookup, and native Arrow filtering."""
+    """Execute query using C++ stats pruning, compiled bitmap lookup, and native Arrow filtering.
+
+    Optimizations are independently switchable for ablation:
+    - late_materialize: plan first, read predicate columns, then fetch only matching rows of
+      the remaining columns (False reproduces the original single-call native path).
+    - sparse_decode: decode only matching rows of flat int32/int64/float/double columns.
+    - batched: one read call for all surviving row groups (False: one call per group).
+    - bypass: a BypassPolicy (or True for the default policy) that may route the query to
+      native DuckDB when certificates do not remove enough work. `connection` is an
+      optional borrowed DuckDB connection for that path; it is never closed here.
+    Results are the same row multiset either way; stats.execution_path records the path.
+    """
     if not native_exec:
         from .engine import execute
         return execute(paths, query, index, workload)
+    if bypass is True:
+        bypass = BypassPolicy()
+    elif bypass is False:
+        bypass = None
 
     started = perf_counter()
     files = sorted({str(Path(p).resolve()) for p in paths})
@@ -486,14 +582,17 @@ def execute_fast(
 
     q_dict = query.to_dict()
     native_idx = index._native_idx if isinstance(index, NativeIndexWrapper) else None
+    native_capable = native_idx is not None or index is None
+    two_phase = late_materialize or bypass is not None
 
     tables = []
     schema = None
-    tot_read = tot_skip = tot_saved = tot_ord = tot_cert = tot_bytes_read = 0
+    tot = dict(read=0, skip=0, saved=0, ord=0, cert=0, bytes_read=0, cert_bytes=0, stat_bytes=0)
     tot_plan_s = tot_read_s = 0.0
+    path_name, reason, decision_s = "certskip_native", "", 0.0
 
-    def _run_file(path, version, reader):
-        nonlocal schema, tot_read, tot_skip, tot_saved, tot_ord, tot_cert, tot_bytes_read, tot_plan_s, tot_read_s
+    def _check_schema(reader):
+        nonlocal schema
         f_schema = reader.schema()
         query.validate(f_schema)
         if schema is None:
@@ -501,68 +600,132 @@ def execute_fast(
         elif not schema.equals(f_schema):
             raise ValueError("All files must have the same Arrow schema")
 
-        if native_idx is not None or index is None:
-            tbl, st = reader.execute_indexed(path, version, q_dict, native_idx, use_threads)
-            tables.append(tbl)
-            tot_read += st.row_groups_read
-            tot_skip += st.row_groups_skipped
-            tot_saved += st.estimated_bytes_skipped
-            tot_ord += st.row_groups_skipped_by_statistics
-            tot_cert += st.row_groups_skipped_by_certificates
-            tot_bytes_read += st.estimated_bytes_read
+    def _plan(path, version, reader):
+        """Return surviving groups; accumulate pruning counters."""
+        nonlocal tot_plan_s
+        if native_capable:
+            surviving, st = reader.plan_indexed(path, version, q_dict, native_idx)
             tot_plan_s += st.planning_seconds
-            tot_read_s += st.read_seconds + st.filter_seconds
-        else:
-            # Python CompiledIndex or CertificateIndex fallback with C++ execution
-            p0 = perf_counter()
-            cert_groups = index.matching_groups(path, version, query)
-            ord_mask = reader.stats_exclude_mask(q_dict)
             gbytes = reader.group_compressed_bytes()
-            surviving = []
-            for g in range(reader.num_row_groups()):
-                o = ord_mask[g]
-                c = not o and (g in cert_groups)
-                if o or c:
-                    tot_skip += 1
-                    tot_ord += int(o)
-                    tot_cert += int(c)
-                    tot_saved += gbytes[g]
-                else:
-                    surviving.append(g)
-                    tot_read += 1
-                    tot_bytes_read += gbytes[g]
-            tot_plan_s += perf_counter() - p0
+            ord_mask = reader.stats_exclude_mask(q_dict) if st.row_groups_skipped_by_statistics else None
+            cert_bytes = st.estimated_bytes_skipped
+            stat_bytes = sum(gbytes[g] for g in range(len(gbytes)) if ord_mask and ord_mask[g]) if ord_mask else 0
+            cert_bytes -= stat_bytes
+            tot["read"] += st.row_groups_read
+            tot["skip"] += st.row_groups_skipped
+            tot["saved"] += st.estimated_bytes_skipped
+            tot["ord"] += st.row_groups_skipped_by_statistics
+            tot["cert"] += st.row_groups_skipped_by_certificates
+            tot["bytes_read"] += st.estimated_bytes_read
+            tot["cert_bytes"] += cert_bytes
+            tot["stat_bytes"] += stat_bytes
+            return list(surviving)
+        p0 = perf_counter()
+        cert_groups = index.matching_groups(path, version, query)
+        ord_mask = reader.stats_exclude_mask(q_dict)
+        gbytes = reader.group_compressed_bytes()
+        surviving = []
+        for g in range(reader.num_row_groups()):
+            o = ord_mask[g]
+            c = not o and (g in cert_groups)
+            if o or c:
+                tot["skip"] += 1
+                tot["ord"] += int(o)
+                tot["cert"] += int(c)
+                tot["saved"] += gbytes[g]
+                tot["stat_bytes" if o else "cert_bytes"] += gbytes[g]
+            else:
+                surviving.append(g)
+                tot["read"] += 1
+                tot["bytes_read"] += gbytes[g]
+        tot_plan_s += perf_counter() - p0
+        return surviving
+
+    def _run(snaps):
+        nonlocal tot_read_s, path_name, reason, decision_s
+        for p, v, r in snaps:
+            _check_schema(r)
+        if not two_phase and native_capable:
+            # Original single-call native path (baseline).
+            for p, v, r in snaps:
+                tbl, st = r.execute_indexed(p, v, q_dict, native_idx, use_threads)
+                tables.append(tbl)
+                tot["read"] += st.row_groups_read
+                tot["skip"] += st.row_groups_skipped
+                tot["saved"] += st.estimated_bytes_skipped
+                tot["ord"] += st.row_groups_skipped_by_statistics
+                tot["cert"] += st.row_groups_skipped_by_certificates
+                tot["bytes_read"] += st.estimated_bytes_read
+                nonlocal_plan(st.planning_seconds)
+                tot_read_s += st.read_seconds + st.filter_seconds
+            return
+        plans = [(p, v, r, _plan(p, v, r)) for p, v, r in snaps]
+        if bypass is not None:
+            d0 = perf_counter()
+            total_bytes = tot["saved"] + tot["bytes_read"]
+            path_name, reason = bypass.choose(total_bytes, tot["stat_bytes"], tot["bytes_read"],
+                                              tot["cert_bytes"], connection is not None)
+            decision_s = perf_counter() - d0
+            if path_name == "duckdb":
+                r0 = perf_counter()
+                tables.append(_duckdb_execute(files, query, schema, connection))
+                tot_read_s += perf_counter() - r0
+                return
+        for p, v, r, surviving in plans:
             r0 = perf_counter()
-            tbl = reader.execute_groups(surviving, q_dict, use_threads)
+            if late_materialize:
+                tbl, _ = r.execute_selected(surviving, q_dict, True, batched, use_threads, sparse_decode)
+            elif native_capable:
+                # Bypass declined without late materialization: the original native call
+                # (it re-plans in microseconds; counters were already taken from _plan).
+                tbl, _ = r.execute_indexed(p, v, q_dict, native_idx, use_threads)
+            else:
+                tbl = r.execute_groups(surviving, q_dict, use_threads)
             tot_read_s += perf_counter() - r0
             tables.append(tbl)
 
+    def nonlocal_plan(seconds):
+        nonlocal tot_plan_s
+        tot_plan_s += seconds
+
     if reader_pool is not None:
         with reader_pool.acquire(files) as snaps:
-            for p, v, r in snaps:
-                _run_file(p, v, r)
+            _run(snaps)
     else:
         with ExitStack() as stack:
+            snaps = []
             for p in files:
                 r, v = stack.enter_context(_native_snapshot(p, nocache=nocache))
-                _run_file(p, v, r)
+                snaps.append((p, v, r))
+            _run(snaps)
 
     out_table = tables[0] if len(tables) == 1 else pa.concat_tables(tables)
     if workload is not None:
         workload.observe(query)
 
+    if path_name == "duckdb":
+        # DuckDB scanned with its own statistics; certificate counters describe the plan.
+        stats_read, stats_bytes_read = tot["read"] + tot["cert"], tot["bytes_read"] + tot["cert_bytes"]
+        stats_skip, stats_saved, stats_cert = tot["ord"], tot["stat_bytes"], 0
+    else:
+        stats_read, stats_bytes_read = tot["read"], tot["bytes_read"]
+        stats_skip, stats_saved, stats_cert = tot["skip"], tot["saved"], tot["cert"]
     return QueryResult(
         out_table,
-        QueryStats(
-            row_groups_read=tot_read,
-            row_groups_skipped=tot_skip,
-            estimated_bytes_skipped=tot_saved,
-            row_groups_skipped_by_statistics=tot_ord,
-            row_groups_skipped_by_certificates=tot_cert,
-            estimated_bytes_read=tot_bytes_read,
+        FastQueryStats(
+            row_groups_read=stats_read,
+            row_groups_skipped=stats_skip,
+            estimated_bytes_skipped=stats_saved,
+            row_groups_skipped_by_statistics=tot["ord"],
+            row_groups_skipped_by_certificates=stats_cert,
+            estimated_bytes_read=stats_bytes_read,
             elapsed_seconds=perf_counter() - started,
             pruning_seconds=tot_plan_s,
             read_seconds=tot_read_s,
+            execution_path=path_name,
+            path_reason=reason or ("late_materialize" if two_phase else "original_native"),
+            decision_seconds=decision_s,
+            planned_certificate_skips=tot["cert"],
         ),
     )
 
@@ -673,7 +836,15 @@ class Phase3CertSkip:
         probe_interval=4,
         cache_fraction=0.25,
         reader_fraction=0.25,
+        late_materialize=True,
+        sparse_decode=True,
+        batched=True,
+        bypass=True,
     ):
+        """late_materialize/sparse_decode/batched/bypass select the execution optimizations
+        (see execute_fast). bypass may be True (default BypassPolicy), False, or a
+        BypassPolicy. With bypass enabled the session lazily owns one DuckDB connection;
+        close it with close() or a with block."""
         from collections import deque
 
         self.paths = tuple(sorted({str(Path(p).resolve()) for p in paths}))
@@ -699,6 +870,12 @@ class Phase3CertSkip:
         self.last_build = None
         self.refresh_count = 0
         self._nocache = nocache
+        if bypass is True:
+            bypass = BypassPolicy()
+        self._exec = dict(late_materialize=late_materialize, sparse_decode=sparse_decode,
+                          batched=batched, bypass=bypass or None)
+        self._connection = None
+        self._closed = False
 
         self._index = NativeIndexWrapper() if lookup else CompiledIndex()
         reader_budget = int(memory_budget * reader_fraction) if reuse_readers else 0
@@ -727,6 +904,26 @@ class Phase3CertSkip:
     @property
     def index(self):
         return self._index
+
+    def close(self):
+        """Close the session-owned DuckDB connection, if any. Safe to call repeatedly."""
+        with self._lock:
+            self._closed = True
+            if self._connection is not None:
+                try:
+                    self._connection.close()
+                finally:
+                    self._connection = None
+
+    def __enter__(self):
+        with self._lock:
+            if self._closed:
+                raise RuntimeError("Phase3CertSkip session is closed")
+            return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
 
     @property
     def resident_bytes(self):
@@ -1039,6 +1236,8 @@ class Phase3CertSkip:
 
     def execute(self, query):
         with self._lock:
+            if self._closed:
+                raise RuntimeError("Phase3CertSkip session is closed")
             if self._pending >= self.epoch_size:
                 workload = self.workload
                 if self._should_refresh(workload):
@@ -1053,6 +1252,8 @@ class Phase3CertSkip:
 
             active_index = None if self._state.bypassed else self._index
             pool = self._reader_pool if self._state.reuse_readers else None
+            if self._exec["bypass"] is not None and self._connection is None:
+                self._connection = duckdb.connect()
             result = execute_fast(
                 self.paths,
                 query,
@@ -1061,6 +1262,8 @@ class Phase3CertSkip:
                 nocache=self._nocache,
                 use_threads=self._state.use_threads,
                 native_exec=self._state.native_exec,
+                connection=self._connection,
+                **self._exec,
             )
             self._history.append(query)
             self._pending += 1
@@ -1068,7 +1271,8 @@ class Phase3CertSkip:
             st = self._state
             st.read_seconds = 0.8 * st.read_seconds + 0.2 * result.stats.read_seconds
             st.plan_seconds = 0.8 * st.plan_seconds + 0.2 * result.stats.pruning_seconds
-            st.epoch_cert_skipped += result.stats.row_groups_skipped_by_certificates
+            st.epoch_cert_skipped += getattr(result.stats, "planned_certificate_skips",
+                                             result.stats.row_groups_skipped_by_certificates)
             st.epoch_total_groups += result.stats.row_groups_read + result.stats.row_groups_skipped
             st.epoch_plan_s += result.stats.pruning_seconds
             st.epoch_read_s += result.stats.read_seconds
