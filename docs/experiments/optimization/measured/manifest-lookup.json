@@ -1,0 +1,35 @@
+{
+  "arguments": {
+    "phase": "lookup",
+    "output": "results/optimization-study",
+    "sizes": [
+      100000,
+      1000000
+    ],
+    "seeds": [
+      71,
+      103,
+      211
+    ],
+    "selector_budgets": [
+      8192,
+      24576,
+      65536
+    ],
+    "lookup_budgets": [
+      32768,
+      98304
+    ]
+  },
+  "repeats": 3,
+  "seconds": 44.344434292,
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "cold_read_note": "F_NOCACHE requested on macOS; cache eviction and physical disk traffic not established. No true cold-cache claim.",
+  "source_sha256": {
+    "certskip/optimized.py": "897fe07666d4e6f76c02c1bb7716e912cfc5f681698e7fa367733d8f090fc835",
+    "examples/optimization_study.py": "08f094b55c5f02bb3062887a07ca50c45383203092f3ae26fab75e40d109885e"
+  }
+}

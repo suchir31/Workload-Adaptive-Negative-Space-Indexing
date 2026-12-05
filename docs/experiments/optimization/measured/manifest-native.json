@@ -1,0 +1,9 @@
+{
+  "seconds": 160.784260583,
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "repeats": 3,
+  "read_mode": "cached",
+  "note": "Additional control; earlier lookup/adaptive phases retained in full.",
+  "source_sha256": "6f89545cc6c4bcb47ba7733f2b4bae435f6409b8438fc1e5b2af27ab80e96611"
+}

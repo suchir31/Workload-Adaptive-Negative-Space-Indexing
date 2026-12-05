@@ -1,0 +1,15 @@
+{
+  "timed_results": 65472,
+  "selector_queries": 6912,
+  "lookup_queries": 3456,
+  "adaptive_queries": 48000,
+  "native_queries": 7104,
+  "exact_instances": 24,
+  "all_correct": true,
+  "all_budgets_pass": true,
+  "all_group_counts_pass": true,
+  "causal_history_asserted": true,
+  "selector_wins": 13,
+  "selector_losses": 0,
+  "selector_ties": 59
+}
