@@ -1,0 +1,137 @@
+{
+  "checked_queries": 10800,
+  "cases": 9,
+  "variants": [
+    "cache_lookup_fresh",
+    "cache_lookup_reused",
+    "full_reused"
+  ],
+  "all_correct": true,
+  "all_charged_budgets_pass": true,
+  "fresh_and_reused_decisions_identical": true,
+  "seconds": 85.9,
+  "python": "3.9.6",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "memory_scope": "Charged = published resident proof/decision state + 512-byte reserve; not process RSS.",
+  "per_case": [
+    {
+      "rows": 100000,
+      "seed": 71,
+      "budget_bytes": 32768,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 30047,
+        "cache_lookup_reused": 30047,
+        "full_reused": 28983
+      }
+    },
+    {
+      "rows": 100000,
+      "seed": 71,
+      "budget_bytes": 98304,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 30047,
+        "cache_lookup_reused": 30047,
+        "full_reused": 29257
+      }
+    },
+    {
+      "rows": 100000,
+      "seed": 103,
+      "budget_bytes": 32768,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 31653,
+        "cache_lookup_reused": 31653,
+        "full_reused": 28621
+      }
+    },
+    {
+      "rows": 100000,
+      "seed": 103,
+      "budget_bytes": 98304,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 31653,
+        "cache_lookup_reused": 31653,
+        "full_reused": 28895
+      }
+    },
+    {
+      "rows": 1000000,
+      "seed": 71,
+      "budget_bytes": 32768,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 22781,
+        "cache_lookup_reused": 22781,
+        "full_reused": 22725
+      }
+    },
+    {
+      "rows": 1000000,
+      "seed": 71,
+      "budget_bytes": 98304,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 22781,
+        "cache_lookup_reused": 22781,
+        "full_reused": 22999
+      }
+    },
+    {
+      "rows": 1000000,
+      "seed": 71,
+      "budget_bytes": 98304,
+      "mode": "independent",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 8707,
+        "cache_lookup_reused": 8707,
+        "full_reused": 10770
+      }
+    },
+    {
+      "rows": 1000000,
+      "seed": 103,
+      "budget_bytes": 32768,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 23559,
+        "cache_lookup_reused": 23559,
+        "full_reused": 22839
+      }
+    },
+    {
+      "rows": 1000000,
+      "seed": 103,
+      "budget_bytes": 98304,
+      "mode": "correlated",
+      "queries": 400,
+      "refreshes": 20,
+      "peak_charged_bytes": {
+        "cache_lookup_fresh": 23559,
+        "cache_lookup_reused": 23559,
+        "full_reused": 23113
+      }
+    }
+  ]
+}

@@ -207,6 +207,14 @@ online predictor or end-to-end amortized speedup. The automatic session path has
 separate workload-shift and failure-recovery tests. No novelty or general speedup
 claim is made from synthetic measurements.
 
+## Controlled selection and online adaptation study
+
+See [experiment protocol and commands](docs/experiments/PROTOCOL.md) and
+[measured results and analysis](docs/experiments/FINDINGS.md) for the million-row,
+100-row-group study: three size-based budgets, three repetitions, held-out queries,
+400-query causal adaptation, raw CSVs, plots, and a small exhaustive comparison.
+The runner reuses the existing implementation without changing either algorithm.
+
 ## Resource scope and validation
 
 The index budget covers its resident object and packed payload. Candidate/coverage
@@ -230,3 +238,49 @@ See [shared interfaces](docs/INTERFACES.md), [core report sections](docs/CORE_RE
 [demo runbook](docs/DEMO.md), and [integration gates](docs/INTEGRATION.md).
 Reproduce the hand-calculated selector review with
 `python -m examples.selector_review`. Revised ownership/status is in PROJECT_PLAN.md.
+
+## Opt-in optimized session
+
+`OptimizedCertSkip` reuses verified outcomes for unchanged file versions and uses
+an in-memory predicate/row-group lookup instead of repeatedly decoding certificates:
+
+```python
+from certskip import OptimizedCertSkip
+
+with OptimizedCertSkip(
+    files, memory_budget=98304, epoch_size=20, window_size=40,
+    candidate_strategy="queries",  # reuse_connection=True to keep one DuckDB connection
+) as session:
+    session.train(training)
+    result = session.execute(query)
+    print(session.resident_bytes, session.refresh_reason)
+```
+
+The budget includes the compiled index, bounded verification cache, and refresh
+anchor/file-token metadata. The original observation window and transient query/
+build/Arrow buffers remain outside it. Cache entries include nonempty outcomes;
+new regions, changed files, and evicted entries require verification. Publication
+is atomic after snapshot checks. Saved indexes still use the original reverifying
+loader. Only use `CompiledIndex` with certificates obtained from a trusted build or
+load; it is a representation compiler, not a verifier for external proposals.
+
+Refresh decisions reuse proof-cache outcomes and compiled lookup by default; trigger
+adaptation remains available with `triggers=True`. Past workload changes, possible
+extra coverage, and observed read costs are used only when triggers are enabled.
+Costly verification may then be deferred for at most four epochs. Explicit `refresh()`
+remains available. `reuse=False`, `lookup=False`, and `triggers=True` permit independent
+ablations. The original `CertSkip`, builder and CLI behavior
+remain available unchanged for compatibility and baseline comparison.
+
+See the [optimization protocol](docs/experiments/optimization/PROTOCOL.md) and
+[findings](docs/experiments/optimization/FINDINGS.md), and the
+[adaptive packing before-versus-after rerun](docs/experiments/optimization/BEFORE_AFTER.md).
+
+## Final results
+
+The consolidated findings for the core (selection, compiled lookup, memory accounting,
+adaptive indexing, and all nine adaptive cases) are in
+[docs/experiments/final/REPORT.md](docs/experiments/final/REPORT.md). On the primary case,
+the default adaptive session ran 400 queries in 2.640 s, with 0.310 s of refresh,
+70.80% post-shift pruning, 60-query recovery and a 22,269-byte charged resident peak.
+Charged bytes are the budgeted index/cache state, not process RSS.

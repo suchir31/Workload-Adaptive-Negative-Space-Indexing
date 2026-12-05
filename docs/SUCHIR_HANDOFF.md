@@ -4,6 +4,10 @@ Prepared 2026-12-03. Implementation base: `690c93e`. This package contains the
 existing source plus Suchir's reviewed core deliverables, executable demonstrations
 and local validation evidence. Start here; install using the root README.
 
+**Final update (2026-12-04):** the consolidated research results, final validation and
+limitations are in [experiments/final/REPORT.md](experiments/final/REPORT.md). Connection
+reuse commands for Madhurya are in [CONNECTION_REUSE.md](CONNECTION_REUSE.md).
+
 ## Completed deliverables
 
 | Assignment | Submission |
