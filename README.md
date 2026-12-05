@@ -300,6 +300,11 @@ from 48.9 ms to 23.0 ms, against DuckDB's 36.3 ms. Unprunable 1 GB scans fell fr
 See [the report and benchmark commands](docs/experiments/performance/REPORT.md) and
 [the changes](docs/experiments/performance/CHANGES.md).
 
+`Phase3CertSkip` is the integrated session to evaluate. In the adaptive workload-shift
+run it completed 400 queries in 0.42 s, against 2.80 s for the previous
+`OptimizedCertSkip` default, with the same pruning, recovery and correctness. See the
+[pre-freeze evaluation](docs/experiments/freeze/REPORT.md).
+
 ## Final results
 
 The consolidated findings for the core (selection, compiled lookup, memory accounting,

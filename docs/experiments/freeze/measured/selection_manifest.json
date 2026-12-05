@@ -1,0 +1,21 @@
+{
+  "dataset": "/Users/suchir/Documents/projects/certskip/results/optimization-study/correlated-1000000-71.parquet",
+  "data_sha256": "2dffe75f8cd3f4cd55883f4d059c69cbbc89bc1110bb53dae4c6ab41c93866e5",
+  "sizes": [
+    40,
+    160,
+    640,
+    2560
+  ],
+  "budgets": [
+    32768,
+    98304,
+    1048576
+  ],
+  "pack_limit": 160,
+  "repeats": 3,
+  "python": "3.9.6",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5"
+}
