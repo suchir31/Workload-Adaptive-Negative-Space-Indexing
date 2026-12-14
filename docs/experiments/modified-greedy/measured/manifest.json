@@ -1,0 +1,82 @@
+{
+ "commit": "0603a6559923083245fcc3a4af768170d92fa8f4",
+ "branch": "research-extensions-20261213",
+ "dirty": false,
+ "command": "python examples/modified_greedy_study.py --output results/modified-greedy-20261213",
+ "machine": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "cpu": "Apple M5",
+  "ncpu": 10,
+  "memory_bytes": 17179869184
+ },
+ "versions": {
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "numpy": "2.0.2"
+ },
+ "inputs": {
+  "results/optimization-study/correlated-100000-103.parquet": {
+   "bytes": 297550,
+   "sha256": "8460762f56daabbf3db0d7c4f6e3b530bfd50370e77b5c62b92bac59c751367e"
+  },
+  "results/optimization-study/correlated-100000-211.parquet": {
+   "bytes": 297546,
+   "sha256": "cce55f9e807239468f8ed02c0a7fabf883c109d63bb53fa0a778edad87d5c5b6"
+  },
+  "results/optimization-study/correlated-100000-71.parquet": {
+   "bytes": 297558,
+   "sha256": "c7608c5fe95a9690122b0ffeac8f755f650fe51edef5c924b4756e093a8b691f"
+  },
+  "results/optimization-study/correlated-1000000-103.parquet": {
+   "bytes": 1878078,
+   "sha256": "7aa97d511aa153aa9b79765fe05783b1f44695c7a54fe135b793a4041484da6f"
+  },
+  "results/optimization-study/correlated-1000000-211.parquet": {
+   "bytes": 1878090,
+   "sha256": "d41576431d1050f2cfcfa2d69b3e46ac8ba7a28ed2953a5b7c003808e767523f"
+  },
+  "results/optimization-study/correlated-1000000-71.parquet": {
+   "bytes": 1878086,
+   "sha256": "2dffe75f8cd3f4cd55883f4d059c69cbbc89bc1110bb53dae4c6ab41c93866e5"
+  },
+  "results/optimization-study/independent-100000-103.parquet": {
+   "bytes": 297549,
+   "sha256": "ac98213c956f29423358f78800ba6362a61b9913ed262bce2289bcaa3674af7f"
+  },
+  "results/optimization-study/independent-100000-211.parquet": {
+   "bytes": 297549,
+   "sha256": "fbba465618476f7628f5ebfa34a8cf94292f5ce44880b6a1a6f2fd4e877fd250"
+  },
+  "results/optimization-study/independent-100000-71.parquet": {
+   "bytes": 297561,
+   "sha256": "10bbe6331b8ed83e8b251b71ba005649daa292e358bb643e99016b8e299ef543"
+  },
+  "results/optimization-study/independent-1000000-103.parquet": {
+   "bytes": 1878078,
+   "sha256": "5c488df3f27007ce5d917736772a5587c339720b5633d2bc2733a8698310b6c6"
+  },
+  "results/optimization-study/independent-1000000-211.parquet": {
+   "bytes": 1878078,
+   "sha256": "3a203cafd96678937e3e3d7bde579995a8dba6680111f899ccc2f75b445ac59d"
+  },
+  "results/optimization-study/independent-1000000-71.parquet": {
+   "bytes": 1878088,
+   "sha256": "0cb9aae1bcaa5d9488f755772563d9a2dfc91ab5aa03dac0c88fffa3e3efe399"
+  },
+  "docs/experiments/optimization/measured/exact.csv": {
+   "bytes": 85228,
+   "sha256": "8a60cb00651054fe95e7b0af429b04dfbd5909fa9ea60ec85a29c22f5a188d41"
+  },
+  "docs/experiments/optimization/measured/candidate_pools.csv": {
+   "bytes": 225529,
+   "sha256": "94aa76d5570287ec3bb549e371017b8d86aa97dde3f9e8355f7ca446d28adced"
+  },
+  "docs/experiments/optimization/measured/selector_summary.csv": {
+   "bytes": 10463,
+   "sha256": "7ba574ad4b5e6781dea4b584e726062d7809198514190157bc267fcd0a7bbac5"
+  }
+ },
+ "citation": "Khuller, Moss, Naor. The budgeted maximum coverage problem. Inf. Process. Lett. 70(1):39-45, 1999. Proven ratio for modified greedy: (1-1/e)/2."
+}

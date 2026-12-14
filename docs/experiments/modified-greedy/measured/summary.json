@@ -1,0 +1,64 @@
+{
+ "exact_instances": 24,
+ "exact": {
+  "greedy": {
+   "mean": 0.9960803366594452,
+   "min": 0.9419354838709677
+  },
+  "modified": {
+   "mean": 0.9960803366594452,
+   "min": 0.9419354838709677
+  },
+  "independent": {
+   "mean": 0.8998520001642273,
+   "min": 0.7142857142857143
+  }
+ },
+ "exact_singleton_used": 0,
+ "cells": 72,
+ "cells_with_proofs": 54,
+ "cells_fraction_lower_bound": {
+  "greedy": {
+   "mean": 0.9227933537490302,
+   "min": 0.6791661377382242
+  },
+  "modified": {
+   "mean": 0.9227933537490302,
+   "min": 0.6791661377382242
+  },
+  "independent": {
+   "mean": 0.8998202307155927,
+   "min": 0.5596649500006916
+  }
+ },
+ "cells_heldout_pruning_pct": {
+  "greedy": {
+   "mean": 13.016493055555555,
+   "min": 0.0
+  },
+  "modified": {
+   "mean": 13.016493055555555,
+   "min": 0.0
+  },
+  "independent": {
+   "mean": 11.733506944444445,
+   "min": 0.0
+  }
+ },
+ "cells_singleton_used": 0,
+ "cells_modified_vs_greedy_heldout": {
+  "wins": 0,
+  "ties": 72,
+  "losses": 0
+ },
+ "cells_greedy_vs_independent_heldout": {
+  "wins": 13,
+  "ties": 59,
+  "losses": 0
+ },
+ "historical_reproduced": {
+  "greedy": 72,
+  "independent": 72
+ },
+ "seconds": 32.703545417
+}
