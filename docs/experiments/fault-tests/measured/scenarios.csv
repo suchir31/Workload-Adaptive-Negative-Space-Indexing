@@ -1,0 +1,7 @@
+scenario,build_seconds,cert_skips_before,wrong_before,wrong_after_fault,stale_cert_skips_after_fault,errors_after_fault,error_after_fault,reverify_seconds,refresh_error,wrong_after_refresh,cert_skips_after_refresh,errors_after_refresh,queries
+append_rowgroup_inplace,0.007920333000000002,384,0,0,0,0,,0.009426999999999963,,0,386,0,12
+append_raw_bytes,0.0075232080000000034,384,0,0,0,12,RuntimeError: Invalid: Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.,0.00033445799999998194,RuntimeError: Invalid: Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.,0,0,12,12
+rewrite_same_name,0.007719000000000031,384,0,0,0,0,,0.004685416999999914,,0,7,0,12
+remove_rowgroup,0.007635791000000003,384,0,0,0,0,,0.008603209000000112,,0,384,0,12
+schema_change,0.007493749999999855,384,0,0,0,12,TypeError: Unsupported predicate type for y: string,0.00036762499999998255,TypeError: Unsupported predicate type for y: string,0,0,12,12
+replace_during_refresh,0.058113583000000135,,0,0,0,0,"{""FileChangedError"": 18, ""completed"": 2}",0.02378045800000006,,0,1400,0,240

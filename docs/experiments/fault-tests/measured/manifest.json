@@ -1,0 +1,24 @@
+{
+ "commit": "f57c64285d92f20fa474dd4536dcfd841cfd3843",
+ "branch": "research-extensions-20261213",
+ "dirty": false,
+ "command": "python examples/fault_tests.py --output results/fault-tests-20261213 --trials 20",
+ "machine": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "cpu": "Apple M5",
+  "ncpu": 10,
+  "memory_bytes": 17179869184
+ },
+ "versions": {
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "numpy": "2.0.2"
+ },
+ "inputs": {},
+ "trials": 20,
+ "groups": 40,
+ "group_size": 2500,
+ "inputs_note": "all files generated from seeds 71 (base) and 103 (poison)"
+}
