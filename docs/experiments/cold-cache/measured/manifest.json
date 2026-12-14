@@ -1,0 +1,340 @@
+{
+ "commit": "e6b8d9956ef62dd3f2eedb3c68ec2d9c55edde1e",
+ "branch": "research-extensions-20261213",
+ "dirty": false,
+ "command": "python examples/cold_cache.py --output results/cold-cache-20261213 --purge",
+ "machine": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "cpu": "Apple M5",
+  "ncpu": 10,
+  "memory_bytes": 17179869184
+ },
+ "versions": {
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "numpy": "2.0.2"
+ },
+ "inputs": {
+  "data/real/nyc_taxi_60rg.parquet": {
+   "bytes": 62322017,
+   "sha256": "24c7bfb8e95590afdd085425f9f17bb1c9c7e0467f67c19b7d535f80f8299758"
+  },
+  "data/phase3-scale-final/synth_1GB.parquet": {
+   "bytes": 1051716486,
+   "sha256": "a6c6f465a776be571eec42abe3c00397739d2a21b4e19a471dd1dbad1312ab35"
+  }
+ },
+ "purged": true,
+ "repeats": 5,
+ "budget": 98304,
+ "datasets": {
+  "nyc_high": {
+   "path": "data/real/nyc_taxi_60rg.parquet",
+   "row_groups": 60,
+   "queries": [
+    {
+     "DOLocationID": {
+      "lower": 3,
+      "upper": 3,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 3,
+      "upper": 3,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 231,
+      "upper": 231,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 3,
+      "upper": 3,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 13,
+      "upper": 13,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 4,
+      "upper": 4,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 17,
+      "upper": 17,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 4,
+      "upper": 4,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 24,
+      "upper": 24,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 4,
+      "upper": 4,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 25,
+      "upper": 25,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 4,
+      "upper": 4,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 33,
+      "upper": 33,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 4,
+      "upper": 4,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "DOLocationID": {
+      "lower": 36,
+      "upper": 36,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "PULocationID": {
+      "lower": 4,
+      "upper": 4,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "VendorID": {
+      "lower": 2,
+      "upper": 2,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    }
+   ],
+   "compressed_bytes": 62196732,
+   "uncompressed_bytes": 72259130
+  },
+  "synth_1GB_covered": {
+   "path": "data/phase3-scale-final/synth_1GB.parquet",
+   "row_groups": 125,
+   "queries": [
+    {
+     "x": {
+      "lower": 42,
+      "upper": 46,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 542,
+      "upper": 546,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 132,
+      "upper": 136,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 587,
+      "upper": 591,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 222,
+      "upper": 226,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 632,
+      "upper": 636,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 312,
+      "upper": 316,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 677,
+      "upper": 681,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 402,
+      "upper": 406,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 722,
+      "upper": 726,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 492,
+      "upper": 496,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 767,
+      "upper": 771,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 582,
+      "upper": 586,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 812,
+      "upper": 816,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    },
+    {
+     "x": {
+      "lower": 672,
+      "upper": 676,
+      "lower_closed": true,
+      "upper_closed": true
+     },
+     "y": {
+      "lower": 857,
+      "upper": 861,
+      "lower_closed": true,
+      "upper_closed": true
+     }
+    }
+   ],
+   "compressed_bytes": 1051558349,
+   "uncompressed_bytes": 1299267262
+  }
+ },
+ "seconds": 27.839024082999998,
+ "checked_queries": 240,
+ "all_correct": true,
+ "builds": [
+  {
+   "dataset": "nyc_high",
+   "seconds": 0.19535750000000002,
+   "proofs": 541,
+   "index_bytes": 10272
+  },
+  {
+   "dataset": "synth_1GB_covered",
+   "seconds": 2.6744415000000004,
+   "proofs": 200,
+   "index_bytes": 4976
+  }
+ ],
+ "cold_method": "sudo purge before every (dataset, variant, repetition) block"
+}

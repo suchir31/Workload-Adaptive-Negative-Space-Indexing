@@ -1,0 +1,42 @@
+{
+ "commit": "9a018bb8c331f0232851d42c5d82c27e08f4ce82",
+ "branch": "research-extensions-20261213",
+ "dirty": false,
+ "command": "python examples/engine_isolation.py --output results/engine-isolation-20261213",
+ "machine": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "cpu": "Apple M5",
+  "ncpu": 10,
+  "memory_bytes": 17179869184
+ },
+ "versions": {
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "numpy": "2.0.2"
+ },
+ "inputs": {
+  "data/phase3-scale-final/synth_100MB.parquet": {
+   "bytes": 103753773,
+   "sha256": "363da7c1d4fb9b57531dc831ff7eafdb18c725d4e52faa85998df5c1d79422bc"
+  },
+  "data/phase3-scale-final/synth_500MB.parquet": {
+   "bytes": 525716844,
+   "sha256": "665d47cb7aadc5ccdd9f7d2bab33809a15f5c8d36df3075d6e7c41b746585df4"
+  },
+  "data/phase3-scale-final/synth_1GB.parquet": {
+   "bytes": 1051716486,
+   "sha256": "a6c6f465a776be571eec42abe3c00397739d2a21b4e19a471dd1dbad1312ab35"
+  },
+  "data/real/nyc_taxi_60rg.parquet": {
+   "bytes": 62322017,
+   "sha256": "24c7bfb8e95590afdd085425f9f17bb1c9c7e0467f67c19b7d535f80f8299758"
+  }
+ },
+ "repeats": 5,
+ "budget": 98304,
+ "checked_queries": 640,
+ "all_correct": true,
+ "seconds": 20.837733208
+}
