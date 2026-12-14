@@ -1,0 +1,6 @@
+mutant,first_counterexample_case,wrong_skip_cases,wrong_skip_groups,rate_per_case,streams,stream_cases,streams_detected,stream_first_median,stream_first_max,stream_first_min
+containment,3,296224,563966,0.296224,50,20000,50,3.0,404,1
+version,424,17239,19842,0.017239,50,20000,50,810.0,3811,1
+null_scope,202,115224,177874,0.115224,50,20000,50,10.0,613,1
+boundary_cov,3,26401,37133,0.026401,50,20000,50,168.5,1605,1
+boundary_stat,1,97388,135921,0.097388,50,20000,50,8.0,67,1

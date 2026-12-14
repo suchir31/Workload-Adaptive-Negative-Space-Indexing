@@ -1,0 +1,25 @@
+{
+ "commit": "2fe003bfd39bd13d474f344d0c93f05811e8e4e6",
+ "branch": "research-extensions-20261213",
+ "dirty": false,
+ "command": "python examples/soundness_fuzz.py --output results/soundness-fuzz-20261213 --files 5000 --queries-per-file 200 --streams 50",
+ "machine": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "cpu": "Apple M5",
+  "ncpu": 10,
+  "memory_bytes": 17179869184
+ },
+ "versions": {
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "numpy": "2.0.2"
+ },
+ "inputs": {},
+ "generator": "seeded random (Python random.Random)",
+ "seed": 20261213,
+ "replace_p": 0.25,
+ "workers": 10,
+ "inputs_note": "inputs are generated per case from the seed; no external files"
+}
