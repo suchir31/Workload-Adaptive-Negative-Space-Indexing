@@ -151,7 +151,7 @@ All three scripts stop with an error on any wrong result or budget violation. Th
 write a `manifest.json` with versions and input hashes.
 
 **Caveats to state when reporting:**
-- Timings are warm-cache, single-machine measurements.
+- Timings are warm-cache, single-machine measurements. A cold-cache run now exists (Apple M5, local SSD, `sudo purge` per block; see [cold-cache report](../cold-cache/REPORT.md)); remote/object storage is still not evaluated.
 - The bypass constants (22 and 30 GB/s, 256 MiB, 5 ms) were measured here; tune them with
   `BypassPolicy(...)` on other hardware.
 - The 500 MB integration case is a single repetition.

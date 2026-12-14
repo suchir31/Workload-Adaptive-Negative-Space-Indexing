@@ -73,7 +73,7 @@ empty index, paying overhead without gaining pruning.
 Greedy reached **100% of the optimal training benefit** on both 18-proof restricted
 instances. Mean greedy/exhaustive times were **0.028/20.565 ms** for high overlap
 and **0.021/11.468 ms** for low overlap. These are actual verified proofs sampled
-from two groups, not a general approximation guarantee; the exhaustive solver is
+from two groups, not a general approximation guarantee (the opt-in modified greedy selector (`certskip.selection.select_modified`) has a (1−1/e)/2 guarantee with respect to the additive cost estimate (Khuller, Moss & Naor 1999); compiled index bytes are checked separately. Plain greedy (the default) matched it on all 24 exact and 72 held-out instances ([report](modified-greedy/REPORT.md))); the exhaustive solver is
 Python and greedy is native C++. [All samples](measured/optimal.csv).
 
 ## Scope and reproducibility

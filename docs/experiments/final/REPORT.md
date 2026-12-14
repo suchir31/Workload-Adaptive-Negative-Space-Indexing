@@ -100,7 +100,7 @@ The broad optimization study covered **72 selector cells**: 100k and 1M rows, se
 - In the earlier study, greedy reached **100%** of optimal on both restricted instances
   ([optimal.csv](../measured/optimal.csv)).
 
-These are sampled verified proofs, not a general approximation guarantee.
+These are sampled verified proofs, not a general approximation guarantee for plain greedy. The opt-in modified greedy selector (`certskip.selection.select_modified`) has a (1−1/e)/2 guarantee with respect to the additive cost estimate (Khuller, Moss & Naor 1999); compiled index bytes are checked separately. Plain greedy (the default) matched it on all 24 exact and 72 held-out instances ([report](../modified-greedy/REPORT.md)).
 
 ## 4. Compiled lookup and memory efficiency
 
@@ -243,8 +243,8 @@ connection. Shared objects are conservatively counted twice. Byte savings are
 - On random data with no verifiable proofs, `cache_lookup` is about 6% slower than
   static (3.99 vs 3.76 s), because it still pays empty refreshes. `full` avoids this by
   skipping refreshes.
-- Greedy's optimality evidence comes from small sampled instances. There is no
-  approximation guarantee for the nonadditive overlap objective.
+- Greedy's optimality evidence comes from small sampled instances. The opt-in modified greedy selector (`certskip.selection.select_modified`) has a (1−1/e)/2 guarantee with respect to the additive cost estimate (Khuller, Moss & Naor 1999); compiled index bytes are checked separately. Plain greedy (the default) matched it on all 24 exact and 72 held-out instances ([report](../modified-greedy/REPORT.md)).
+  There is still no guarantee for the nonadditive compiled-bytes objective.
 - Lookup is still linear once per file per query. The session is single-process and
   serialized by a lock, and the proof cache is not persisted across processes.
 - Saved indexes use the original reverifying loader. `CompiledIndex` must only be

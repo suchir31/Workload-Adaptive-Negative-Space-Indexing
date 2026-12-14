@@ -1,0 +1,186 @@
+% Drop-in text for the CertSkip paper: research extensions of 2026-12-13.
+% Every number comes from a run on branch research-extensions-20261213; the source
+% report for each subsection is named in a comment. Requires booktabs.
+% Not included because the experiment was not run: emulated remote storage (Task 6,
+% needs Docker/MinIO/Toxiproxy).
+
+% ======================================================================
+% ABSTRACT (replace the evaluation sentences of the current abstract;
+% keep the existing problem/approach sentences and existing headline results)
+% ======================================================================
+% We evaluate CertSkip for safety, generality and predictability.
+% Randomized testing on $10^6$ cases found no unsafe skip, and disabling any one of
+% five safety mechanisms produced an unsafe skip within a median of 3--810 cases.
+% In fault tests (append, rewrite, row-group removal, schema change, and replacement
+% during refresh) CertSkip returned no wrong result and never applied a stale
+% certificate. On correlated TPC-H data in generator order, certificates eliminated
+% the scan for jointly empty queries (0.05\,ms vs.\ 8.3\,ms for DuckDB). On
+% shipdate-sorted data, min/max statistics already sufficed, and on queries that
+% return rows DuckDB stayed faster. A modified greedy selector carries a
+% $(1-1/e)/2$ approximation guarantee at no measured cost in quality. An engine
+% isolation study shows that CertSkip's x86 losses come from decode and executor
+% cost, not from pruning. With a cold OS cache, certificates cut first-query latency by
+% 1.4--1.5$\times$ (1.9--2.3$\times$ vs.\ DuckDB), although physical reads fell only
+% 4--9\%.
+
+% ======================================================================
+\subsection{Soundness Fuzzing and Mechanism Ablation}  % docs/experiments/soundness-fuzz
+% ======================================================================
+We fuzzed the final pipeline (native verification, greedy selection, compiled index
+and native planner) on 5{,}000 random Parquet files with 2--6 row groups. The files
+have \texttt{int64}, \texttt{int32}, \texttt{uint8}, string and float payload columns,
+with type extremes, NULL rates up to 50\%, all-NULL column chunks and boundary-equal
+endpoints. Each file received 200 queries, and in 25\% of the files the file was
+atomically replaced after the index was built. Every skipped row group was compared
+with a brute-force scan. Across $10^6$ cases, 1{,}745{,}516 row groups were skipped,
+280{,}864 of them by certificates, with \emph{zero} wrong skips. All 25{,}000 float
+predicates were rejected. To show that each safety mechanism is necessary, we
+disabled one at a time in a reference model that reproduces the native skip set
+exactly on all $10^6$ cases (Table~\ref{tab:ablation}).
+
+\begin{table}[t]\centering\small
+\caption{Cases until the first wrong skip when one mechanism is disabled
+(50 independent streams of 20{,}000 cases).}\label{tab:ablation}
+\begin{tabular}{lrrrr}\toprule
+Mechanism disabled & First (run) & Median & Worst & Wrong-skip cases\\\midrule
+Full containment (partial overlap allowed) & 3 & 3 & 404 & 29.6\%\\
+File-version check & 424 & 810 & 3{,}811 & 1.7\%\\
+NULL scope (drop rows with any NULL) & 202 & 10 & 613 & 11.5\%\\
+Closed boundaries, containment & 3 & 168.5 & 1{,}605 & 2.6\%\\
+Closed boundaries, min/max & 1 & 8 & 67 & 9.7\%\\\midrule
+None (full system) & -- & -- & -- & 0\\\bottomrule
+\end{tabular}\end{table}
+
+% ======================================================================
+\subsection{Version-Invalidation Faults}  % docs/experiments/fault-tests
+% ======================================================================
+Table~\ref{tab:faults} injects file faults into a trained adaptive session (40 row
+groups, 80\% certificate pruning before the fault). Each fault either places rows in
+certified-empty regions or renumbers row groups, so applying a stale certificate
+would return a wrong result. Queries issued after the fault and before
+re-verification were compared with a full scan.
+
+\begin{table}[t]\centering\small
+\caption{Fault scenarios: observed outcome, wrong results, stale certificate skips,
+and re-verification time.}\label{tab:faults}
+\begin{tabular}{p{2.6cm}p{4.2cm}rrr}\toprule
+Scenario & Observed outcome & Wrong & Stale skips & Re-verify\\\midrule
+Row groups appended in place & Version token changed; no certificates applied & 0/12 & 0 & 9.4\,ms\\
+Bytes appended after footer & Fail closed: invalid-footer error & 0 (12 errors) & 0 & --\\
+Rewritten, same name & New inode; no certificates applied & 0/12 & 0 & 4.7\,ms\\
+Row group removed & Token changed; no certificates applied & 0/12 & 0 & 8.6\,ms\\
+Schema changed (int$\to$string) & Fail closed: predicate type error & 0 (12 errors) & 0 & --\\
+Replaced during refresh (20 trials) & 18 refreshes aborted, nothing published; 2 completed with an old-version index that was never applied & 0/240 & 0 & 23.8\,ms\\\bottomrule
+\end{tabular}\end{table}
+
+% ======================================================================
+\subsection{Correlated TPC-H}  % docs/experiments/tpch
+% ======================================================================
+We generated TPC-H \texttt{lineitem} at SF1 (6.0M rows, 121 row groups of 50{,}000
+rows) and stored dates as integer days. The generator fixes
+$\mathit{receipt}-\mathit{ship}\in[1,30]$ and
+$\mathit{commit}-\mathit{ship}\in[-91,89]$, so conjunctive ranges outside these bands
+are jointly empty. The workload has 100 queries: 76 jointly empty and 24 that return
+rows. With the file sorted by \texttt{l\_shipdate}, per-column min/max already
+excluded every row group for all 76 empty queries, and certificates added no pruning.
+In generator (orderkey) order, min/max pruned nothing. Certificates skipped 100\% of
+row groups for the empty queries, cutting median latency from 10.5--11.0\,ms
+(certificates off) and 8.3--8.4\,ms (DuckDB) to 0.05\,ms, with a 31.7\,KB index built
+in 0.62\,s. Matching queries received no pruning, and DuckDB was faster on them
+(240 vs.\ 283\,ms). Over the mixed workload CertSkip broke even against
+certificates-off at query 82 but never against DuckDB (mean 69.5 vs.\
+68.3\,ms).
+
+\begin{table}[t]\centering\small
+\caption{TPC-H SF1, median latency in ms (row groups skipped, \%), 5 repetitions.}
+\begin{tabular}{llrrr}\toprule
+Layout & Queries & Certs off & Certs on & DuckDB\\\midrule
+shipdate-sorted & empty (76) & 0.05 (100) & 0.05 (100) & 4.0\\
+shipdate-sorted & matching (24) & 9.49 (98.1) & 9.47 (98.1) & 9.64\\
+natural & empty (76) & 10.5--11.0 (0) & \textbf{0.05} (100) & 8.3--8.4\\
+natural & matching (24) & 282.8 (0) & 283.5 (0) & \textbf{240.0}\\\bottomrule
+\end{tabular}\end{table}
+
+% ======================================================================
+\subsection{A Selection Guarantee}  % docs/experiments/modified-greedy
+% ======================================================================
+The selection objective is weighted coverage: each (file, row group, query) benefit
+counts once, and record costs are additive. Selection is therefore an instance of
+budgeted maximum coverage. Returning the better of the greedy solution and the best
+single feasible candidate achieves a ratio of at least $(1-1/e)/2$ for this problem
+\cite{khuller1999budgeted}. On the 24 exact instances, this modified greedy reached a
+mean of 0.9961 of optimum (minimum 0.9419), identical to plain greedy; independent
+ranking reached 0.8999 (minimum 0.7143). On the 72 held-out configurations it never
+chose the singleton, so its held-out pruning equals greedy's (13.02\% vs.\ 11.73\%
+for independent ranking). Its training value is at least 0.923 of optimum on average,
+and at least 0.679 in the worst configuration. The guarantee therefore costs nothing
+in measured quality.
+
+% ======================================================================
+\subsection{Engine Isolation}  % docs/experiments/engine-isolation
+% ======================================================================
+To separate pruning from executor cost, we ran three variants on arm64.
+(A)~DuckDB scans the full file.
+(B)~PyArrow reads only certificate-surviving row groups, and DuckDB runs the same SQL
+on the Arrow table.
+(B$'$)~The same as B, but reading every row group.
+Decoding whole row groups before filtering costs 2.7--4.8$\times$ DuckDB's own scan,
+because DuckDB filters while decoding (B$'-$A: +9.6\,ms at 100\,MB, +131\,ms at 1\,GB,
++24.9\,ms on NYC). Pruning 80--86\% of row groups (B$'-$B) almost exactly cancels
+that penalty: B beats A by only 1.4--3.9\,ms, while CertSkip's filter-aware native
+executor is the fastest (22.3 vs.\ 35.1\,ms at 1\,GB). Applying the same
+decomposition to the existing x86\_64 results gives a clear answer.
+\begin{itemize}
+\item CertSkip's native full scan is 2.1--2.8$\times$ slower than DuckDB at
+500\,MB--1\,GB: an executor gap of 60 and 165\,ms.
+\item Pruning recovers 53 and 127\,ms, not enough to close that gap.
+\item The x86 losses (+7.1 and +38.4\,ms vs.\ DuckDB) therefore come entirely from
+decode and executor cost. Pruning was the same 80\% on both platforms.
+\end{itemize}
+
+
+% ======================================================================
+\subsection{Cold Cache}  % docs/experiments/cold-cache
+% ======================================================================
+We purged the macOS buffer cache (\texttt{sudo purge}) before every block of 8
+queries (5 repetitions per variant). The purge was effective: every block performed
+37--273\,MB of physical reads. On the first, fully cold query, certificates cut
+latency from 38.5 to 28.2\,ms on NYC (DuckDB: 63.5\,ms) and from 87.6 to 58.6\,ms on
+the 1\,GB file (DuckDB: 111.9\,ms). Across all queries, p50 latency fell from 10.72 to
+5.13\,ms and from 49.4 to 25.6\,ms. Physical I/O fell much less than the planner's
+byte counts suggest. The planner skipped 86\% and 80\% of compressed bytes, but
+physical reads per block fell only 8.6\% (NYC) and 4.2\% (1\,GB), because late
+materialization already reads only predicate columns and the queries in a block touch
+different row groups. The cold-cache benefit therefore comes mainly from decoding and
+reading fewer column chunks, not from proportionally fewer bytes from disk.
+
+\begin{table}[t]\centering\small
+\caption{Cold cache: first (cold) query median and all-query p50 in ms, and physical MB
+read per 8-query block.}
+\begin{tabular}{llrrr}\toprule
+Dataset & Variant & First query & p50 & Physical MB\\\midrule
+NYC high & certificates off & 38.5 & 10.72 & 40.7\\
+ & certificates on & \textbf{28.2} & \textbf{5.13} & 37.2\\
+ & DuckDB & 63.5 & 10.99 & 53.0\\
+1\,GB covered & certificates off & 87.6 & 49.37 & 246.3\\
+ & certificates on & \textbf{58.6} & \textbf{25.62} & 235.9\\
+ & DuckDB & 111.9 & 42.95 & 273.1\\\bottomrule
+\end{tabular}\end{table}
+
+% ======================================================================
+% CONCLUSION (replace the evaluation paragraph)
+% ======================================================================
+% Absence certificates are safe in practice. The full system made no unsafe skip in
+% $10^6$ fuzzed cases, each safety mechanism is load-bearing, and file faults either
+% disable certificates or fail closed. Certificates pay off when the physical layout
+% breaks the correlation that min/max relies on: on TPC-H in generator order they
+% removed the scan for jointly empty queries. When the sort order preserves the
+% correlation they add nothing, and on queries that return rows, or on x86 where
+% CertSkip's executor trails DuckDB, DuckDB remains faster. Selection now carries a
+% $(1-1/e)/2$ guarantee at no cost in quality. With a cold
+% cache the benefit persists, but it comes from decoding fewer column chunks rather
+% than reading proportionally fewer bytes.
+
+% @article{khuller1999budgeted, author={Khuller, Samir and Moss, Anna and Naor, Joseph},
+%  title={The budgeted maximum coverage problem}, journal={Information Processing Letters},
+%  volume={70}, number={1}, pages={39--45}, year={1999}}

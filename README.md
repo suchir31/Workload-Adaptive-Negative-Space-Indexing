@@ -318,3 +318,16 @@ adaptive indexing, and all nine adaptive cases) are in
 the default adaptive session ran 400 queries in 2.640 s, with 0.310 s of refresh,
 70.80% post-shift pruning, 60-query recovery and a 22,269-byte charged resident peak.
 Charged bytes are the budgeted index/cache state, not process RSS.
+
+## December 2026 results
+
+Summary: [docs/experiments/dec13/REPORT.md](docs/experiments/dec13/REPORT.md).
+
+- **Soundness fuzzing:** 1,000,000 cases, 1,745,516 skips (280,864 by certificates), 0 wrong skips; every disabled safety mechanism is caught ([report](docs/experiments/soundness-fuzz/REPORT.md)).
+- **Correlated TPC-H SF1:** in generator order, jointly empty queries take 0.05 ms vs 8.3–8.4 ms in DuckDB; DuckDB is faster on matching queries ([report](docs/experiments/tpch/REPORT.md)).
+- **Modified greedy selector:** (1−1/e)/2 guarantee with respect to additive cost estimates; matched plain greedy on all 96 instances ([report](docs/experiments/modified-greedy/REPORT.md)).
+- **Cold cache (ARM, local SSD):** 8-query block 69 / 238 ms vs DuckDB 146 / 413 ms on NYC / 1 GB ([report](docs/experiments/cold-cache/REPORT.md)).
+- **Engine isolation:** x86 losses come from executor cost (60 / 165 ms gaps), not pruning ([report](docs/experiments/engine-isolation/REPORT.md)).
+- **Fault tests:** 6 scenarios, 0 wrong results, 0 stale certificates applied ([report](docs/experiments/fault-tests/REPORT.md)).
+
+Paper: [docs/paper/research-extensions.tex](docs/paper/research-extensions.tex) (drop-in section text). The final paper PDF/DOCX will be added to `docs/paper/`.

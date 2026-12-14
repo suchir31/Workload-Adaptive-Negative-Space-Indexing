@@ -126,7 +126,7 @@ Headline results, each against controls measured in the same run:
 
 ## 5. Caveats to carry into the final report
 
-- Timings are single-machine (Apple M-series) and warm-cache, not cold-storage.
+- Timings are single-machine (Apple M-series) and warm-cache, not cold-storage. A cold-cache run now exists (Apple M5, local SSD, `sudo purge` per block; see [cold-cache report](docs/experiments/cold-cache/REPORT.md)); remote/object storage is still not evaluated.
 - Charged memory is the budgeted CertSkip state, not process RSS. DuckDB connections and
   transient Arrow buffers are outside it.
 - The bypass constants (22 and 30 GB/s, 256 MiB minimum, 5 ms fresh-connection cost) were
