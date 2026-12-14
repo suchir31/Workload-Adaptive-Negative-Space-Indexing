@@ -1,0 +1,5098 @@
+{
+ "commit": "fa11ff4cf9dcf501e738f8bb49bb5bb578faa1c1",
+ "branch": "research-extensions-20261213",
+ "dirty": false,
+ "command": "python examples/tpch_benchmark.py --output results/tpch-sf1-20261213 --sf 1 --repeats 5",
+ "machine": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.9.6",
+  "cpu": "Apple M5",
+  "ncpu": 10,
+  "memory_bytes": 17179869184
+ },
+ "versions": {
+  "pyarrow": "19.0.1",
+  "duckdb": "1.4.5",
+  "numpy": "2.0.2"
+ },
+ "inputs": {
+  "data/tpch/lineitem_sf1_shipdate.parquet": {
+   "bytes": 245081657,
+   "sha256": "59e3f5109aa3dbfeac144ec3326039f1b3b76fdc69fb423f9967c8449943c926"
+  },
+  "data/tpch/lineitem_sf1_natural.parquet": {
+   "bytes": 246406504,
+   "sha256": "1a5416a5580187bb1a226f71bc7b647ca38c48239757c1ee87c7a6ea8366ae97"
+  }
+ },
+ "sf": 1.0,
+ "repeats": 5,
+ "budget": 98304,
+ "seed": 20261213,
+ "generation_seconds": 2.0458000000000975e-05,
+ "seconds": 347.986420292,
+ "checked_queries": 4000,
+ "all_correct": true,
+ "datasets": {
+  "shipdate": {
+   "path": "data/tpch/lineitem_sf1_shipdate.parquet",
+   "rows": 6001215,
+   "row_groups": 121,
+   "shipdate_days": [
+    8036,
+    10561
+   ],
+   "training": [
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9419,
+       "upper": 9479,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9328,
+       "upper": 9388,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9558,
+       "upper": 9618,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9618,
+       "upper": 9678,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9487,
+       "upper": 9547,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9337,
+       "upper": 9397,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10321,
+       "upper": 10396,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10316,
+       "upper": 10376,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10181,
+       "upper": 10241,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10090,
+       "upper": 10150,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10002,
+       "upper": 10062,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10062,
+       "upper": 10122,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8806,
+       "upper": 8866,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8656,
+       "upper": 8716,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8255,
+       "upper": 8330,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8250,
+       "upper": 8310,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9667,
+       "upper": 9727,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9576,
+       "upper": 9636,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 9023,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9023,
+       "upper": 9083,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9614,
+       "upper": 9674,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9464,
+       "upper": 9524,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8641,
+       "upper": 8716,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8636,
+       "upper": 8696,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8462,
+       "upper": 8522,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8371,
+       "upper": 8431,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8142,
+       "upper": 8202,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8202,
+       "upper": 8262,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8548,
+       "upper": 8608,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8398,
+       "upper": 8458,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8591,
+       "upper": 8666,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8586,
+       "upper": 8646,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9117,
+       "upper": 9177,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9026,
+       "upper": 9086,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9544,
+       "upper": 9604,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9604,
+       "upper": 9664,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10427,
+       "upper": 10487,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10277,
+       "upper": 10337,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8318,
+       "upper": 8393,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8313,
+       "upper": 8373,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9370,
+       "upper": 9430,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9279,
+       "upper": 9339,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8384,
+       "upper": 8444,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8444,
+       "upper": 8504,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8852,
+       "upper": 8912,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8702,
+       "upper": 8762,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8217,
+       "upper": 8292,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8212,
+       "upper": 8272,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9962,
+       "upper": 10022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9871,
+       "upper": 9931,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8394,
+       "upper": 8454,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8454,
+       "upper": 8514,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9710,
+       "upper": 9770,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9560,
+       "upper": 9620,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8632,
+       "upper": 8707,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8627,
+       "upper": 8687,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9193,
+       "upper": 9253,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9102,
+       "upper": 9162,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8598,
+       "upper": 8658,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8658,
+       "upper": 8718,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8377,
+       "upper": 8437,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8227,
+       "upper": 8287,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8952,
+       "upper": 9027,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8947,
+       "upper": 9007,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9970,
+       "upper": 10030,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9879,
+       "upper": 9939,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8962,
+       "upper": 9022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9022,
+       "upper": 9082,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8786,
+       "upper": 8846,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8636,
+       "upper": 8696,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10252,
+       "upper": 10327,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10247,
+       "upper": 10307,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8331,
+       "upper": 8391,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8240,
+       "upper": 8300,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8360,
+       "upper": 8420,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8420,
+       "upper": 8480,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9916,
+       "upper": 9976,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9766,
+       "upper": 9826,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9331,
+       "upper": 9406,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9326,
+       "upper": 9386,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9648,
+       "upper": 9708,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9557,
+       "upper": 9617,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9167,
+       "upper": 9227,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9227,
+       "upper": 9287,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8963,
+       "upper": 9023,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8813,
+       "upper": 8873,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8188,
+       "upper": 8263,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8183,
+       "upper": 8243,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8654,
+       "upper": 8714,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8563,
+       "upper": 8623,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8143,
+       "upper": 8203,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8203,
+       "upper": 8263,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10340,
+       "upper": 10400,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10190,
+       "upper": 10250,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8441,
+       "upper": 8516,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8436,
+       "upper": 8496,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ]
+   ],
+   "evaluation": [
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9416,
+       "upper": 9430,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9281,
+       "upper": 9311,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10010,
+       "upper": 10015,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10075,
+       "upper": 10092,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8633,
+       "upper": 8669,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8628,
+       "upper": 8649,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8611,
+       "upper": 8618,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8671,
+       "upper": 8713,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8690,
+       "upper": 8709,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8575,
+       "upper": 8613,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9013,
+       "upper": 9017,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8824,
+       "upper": 8867,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9346,
+       "upper": 9389,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9341,
+       "upper": 9369,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 8987,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8958,
+       "upper": 8967,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10013,
+       "upper": 10036,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10065,
+       "upper": 10104,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10382,
+       "upper": 10384,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10204,
+       "upper": 10223,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10004,
+       "upper": 10016,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10071,
+       "upper": 10081,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8501,
+       "upper": 8503,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8381,
+       "upper": 8392,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9676,
+       "upper": 9703,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9560,
+       "upper": 9609,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8365,
+       "upper": 8365,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8422,
+       "upper": 8459,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9343,
+       "upper": 9403,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9338,
+       "upper": 9383,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8272,
+       "upper": 8318,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8267,
+       "upper": 8298,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8607,
+       "upper": 8632,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8602,
+       "upper": 8612,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8645,
+       "upper": 8679,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8640,
+       "upper": 8659,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9686,
+       "upper": 9699,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9560,
+       "upper": 9603,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8455,
+       "upper": 8475,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8450,
+       "upper": 8455,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10387,
+       "upper": 10399,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10199,
+       "upper": 10231,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8268,
+       "upper": 8294,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8263,
+       "upper": 8274,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8230,
+       "upper": 8265,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8225,
+       "upper": 8245,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10387,
+       "upper": 10400,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10193,
+       "upper": 10219,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9577,
+       "upper": 9584,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9635,
+       "upper": 9643,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8986,
+       "upper": 8999,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9029,
+       "upper": 9052,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8158,
+       "upper": 8167,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8202,
+       "upper": 8209,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10009,
+       "upper": 10012,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9895,
+       "upper": 9927,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8223,
+       "upper": 8260,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8218,
+       "upper": 8240,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8161,
+       "upper": 8164,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8214,
+       "upper": 8261,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8493,
+       "upper": 8512,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8373,
+       "upper": 8382,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9972,
+       "upper": 9995,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9874,
+       "upper": 9886,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9125,
+       "upper": 9139,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9043,
+       "upper": 9069,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10004,
+       "upper": 10013,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10072,
+       "upper": 10104,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9702,
+       "upper": 9705,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9573,
+       "upper": 9578,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8815,
+       "upper": 8820,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8642,
+       "upper": 8653,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9559,
+       "upper": 9562,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9617,
+       "upper": 9644,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10340,
+       "upper": 10349,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10206,
+       "upper": 10213,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8959,
+       "upper": 9004,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8954,
+       "upper": 8984,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9441,
+       "upper": 9459,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9342,
+       "upper": 9352,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8643,
+       "upper": 8678,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8638,
+       "upper": 8658,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9948,
+       "upper": 9972,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9770,
+       "upper": 9793,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10189,
+       "upper": 10195,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10092,
+       "upper": 10101,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8975,
+       "upper": 9004,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8821,
+       "upper": 8870,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9693,
+       "upper": 9693,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9558,
+       "upper": 9586,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8345,
+       "upper": 8364,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8243,
+       "upper": 8254,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8998,
+       "upper": 8999,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9028,
+       "upper": 9070,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8975,
+       "upper": 8991,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8815,
+       "upper": 8846,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8971,
+       "upper": 8971,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9025,
+       "upper": 9039,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9920,
+       "upper": 9947,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9782,
+       "upper": 9817,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8597,
+       "upper": 8600,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8401,
+       "upper": 8446,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8702,
+       "upper": 8713,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8580,
+       "upper": 8590,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9999,
+       "upper": 10003,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9875,
+       "upper": 9905,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9417,
+       "upper": 9426,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9280,
+       "upper": 9295,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9457,
+       "upper": 9467,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9333,
+       "upper": 9357,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8633,
+       "upper": 8693,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8628,
+       "upper": 8673,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10437,
+       "upper": 10471,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10280,
+       "upper": 10294,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10451,
+       "upper": 10472,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10282,
+       "upper": 10331,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8964,
+       "upper": 9000,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9035,
+       "upper": 9071,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8193,
+       "upper": 8229,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8188,
+       "upper": 8209,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8969,
+       "upper": 9019,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8830,
+       "upper": 8841,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9143,
+       "upper": 9154,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9044,
+       "upper": 9074,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9971,
+       "upper": 9971,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9778,
+       "upper": 9790,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8853,
+       "upper": 8857,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8664,
+       "upper": 8675,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9721,
+       "upper": 9723,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9591,
+       "upper": 9631,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 8995,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9036,
+       "upper": 9065,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9976,
+       "upper": 9993,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9888,
+       "upper": 9907,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9570,
+       "upper": 9575,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9635,
+       "upper": 9662,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8189,
+       "upper": 8218,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8184,
+       "upper": 8198,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10272,
+       "upper": 10319,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10267,
+       "upper": 10299,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9616,
+       "upper": 9653,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9482,
+       "upper": 9491,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8972,
+       "upper": 9005,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8967,
+       "upper": 8985,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9689,
+       "upper": 9718,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9576,
+       "upper": 9593,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8493,
+       "upper": 8522,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8391,
+       "upper": 8410,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9559,
+       "upper": 9599,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9618,
+       "upper": 9632,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 8990,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9026,
+       "upper": 9043,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9210,
+       "upper": 9237,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9108,
+       "upper": 9141,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9996,
+       "upper": 10018,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9887,
+       "upper": 9917,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8364,
+       "upper": 8375,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8433,
+       "upper": 8473,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10006,
+       "upper": 10022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9877,
+       "upper": 9928,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8383,
+       "upper": 8397,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8427,
+       "upper": 8435,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9431,
+       "upper": 9464,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9342,
+       "upper": 9380,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9934,
+       "upper": 9960,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9768,
+       "upper": 9799,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8508,
+       "upper": 8512,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8389,
+       "upper": 8419,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8401,
+       "upper": 8429,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8227,
+       "upper": 8284,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8597,
+       "upper": 8601,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8404,
+       "upper": 8442,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9337,
+       "upper": 9382,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9332,
+       "upper": 9362,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10334,
+       "upper": 10378,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10329,
+       "upper": 10358,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8188,
+       "upper": 8196,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8214,
+       "upper": 8220,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9179,
+       "upper": 9201,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9245,
+       "upper": 9250,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8967,
+       "upper": 9020,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8814,
+       "upper": 8829,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8997,
+       "upper": 9017,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8831,
+       "upper": 8839,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9506,
+       "upper": 9525,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9357,
+       "upper": 9389,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8875,
+       "upper": 8900,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8720,
+       "upper": 8740,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8269,
+       "upper": 8320,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8264,
+       "upper": 8300,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8199,
+       "upper": 8228,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8194,
+       "upper": 8208,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8955,
+       "upper": 9022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8950,
+       "upper": 9002,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9550,
+       "upper": 9593,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9621,
+       "upper": 9642,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9376,
+       "upper": 9377,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9292,
+       "upper": 9320,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10332,
+       "upper": 10365,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10327,
+       "upper": 10345,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ]
+   ]
+  },
+  "natural": {
+   "path": "data/tpch/lineitem_sf1_natural.parquet",
+   "rows": 6001215,
+   "row_groups": 121,
+   "shipdate_days": [
+    8036,
+    10561
+   ],
+   "training": [
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9419,
+       "upper": 9479,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9328,
+       "upper": 9388,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9558,
+       "upper": 9618,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9618,
+       "upper": 9678,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9487,
+       "upper": 9547,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9337,
+       "upper": 9397,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10321,
+       "upper": 10396,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10316,
+       "upper": 10376,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10181,
+       "upper": 10241,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10090,
+       "upper": 10150,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10002,
+       "upper": 10062,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10062,
+       "upper": 10122,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8806,
+       "upper": 8866,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8656,
+       "upper": 8716,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8255,
+       "upper": 8330,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8250,
+       "upper": 8310,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9667,
+       "upper": 9727,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9576,
+       "upper": 9636,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 9023,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9023,
+       "upper": 9083,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9614,
+       "upper": 9674,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9464,
+       "upper": 9524,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8641,
+       "upper": 8716,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8636,
+       "upper": 8696,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8462,
+       "upper": 8522,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8371,
+       "upper": 8431,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8142,
+       "upper": 8202,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8202,
+       "upper": 8262,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8548,
+       "upper": 8608,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8398,
+       "upper": 8458,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8591,
+       "upper": 8666,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8586,
+       "upper": 8646,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9117,
+       "upper": 9177,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9026,
+       "upper": 9086,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9544,
+       "upper": 9604,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9604,
+       "upper": 9664,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10427,
+       "upper": 10487,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10277,
+       "upper": 10337,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8318,
+       "upper": 8393,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8313,
+       "upper": 8373,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9370,
+       "upper": 9430,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9279,
+       "upper": 9339,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8384,
+       "upper": 8444,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8444,
+       "upper": 8504,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8852,
+       "upper": 8912,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8702,
+       "upper": 8762,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8217,
+       "upper": 8292,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8212,
+       "upper": 8272,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9962,
+       "upper": 10022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9871,
+       "upper": 9931,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8394,
+       "upper": 8454,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8454,
+       "upper": 8514,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9710,
+       "upper": 9770,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9560,
+       "upper": 9620,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8632,
+       "upper": 8707,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8627,
+       "upper": 8687,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9193,
+       "upper": 9253,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9102,
+       "upper": 9162,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8598,
+       "upper": 8658,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8658,
+       "upper": 8718,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8377,
+       "upper": 8437,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8227,
+       "upper": 8287,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8952,
+       "upper": 9027,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8947,
+       "upper": 9007,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9970,
+       "upper": 10030,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9879,
+       "upper": 9939,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8962,
+       "upper": 9022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9022,
+       "upper": 9082,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8786,
+       "upper": 8846,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8636,
+       "upper": 8696,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10252,
+       "upper": 10327,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10247,
+       "upper": 10307,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8331,
+       "upper": 8391,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8240,
+       "upper": 8300,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8360,
+       "upper": 8420,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8420,
+       "upper": 8480,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9916,
+       "upper": 9976,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9766,
+       "upper": 9826,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9331,
+       "upper": 9406,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9326,
+       "upper": 9386,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9648,
+       "upper": 9708,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9557,
+       "upper": 9617,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9167,
+       "upper": 9227,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9227,
+       "upper": 9287,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8963,
+       "upper": 9023,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8813,
+       "upper": 8873,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8188,
+       "upper": 8263,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8183,
+       "upper": 8243,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8654,
+       "upper": 8714,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8563,
+       "upper": 8623,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8143,
+       "upper": 8203,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8203,
+       "upper": 8263,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10340,
+       "upper": 10400,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10190,
+       "upper": 10250,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8441,
+       "upper": 8516,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8436,
+       "upper": 8496,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ]
+   ],
+   "evaluation": [
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9416,
+       "upper": 9430,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9281,
+       "upper": 9311,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10010,
+       "upper": 10015,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10075,
+       "upper": 10092,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8633,
+       "upper": 8669,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8628,
+       "upper": 8649,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8611,
+       "upper": 8618,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8671,
+       "upper": 8713,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8690,
+       "upper": 8709,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8575,
+       "upper": 8613,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9013,
+       "upper": 9017,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8824,
+       "upper": 8867,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9346,
+       "upper": 9389,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9341,
+       "upper": 9369,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 8987,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8958,
+       "upper": 8967,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10013,
+       "upper": 10036,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10065,
+       "upper": 10104,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10382,
+       "upper": 10384,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10204,
+       "upper": 10223,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10004,
+       "upper": 10016,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10071,
+       "upper": 10081,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8501,
+       "upper": 8503,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8381,
+       "upper": 8392,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9676,
+       "upper": 9703,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9560,
+       "upper": 9609,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8365,
+       "upper": 8365,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8422,
+       "upper": 8459,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9343,
+       "upper": 9403,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9338,
+       "upper": 9383,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8272,
+       "upper": 8318,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8267,
+       "upper": 8298,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8607,
+       "upper": 8632,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8602,
+       "upper": 8612,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8645,
+       "upper": 8679,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8640,
+       "upper": 8659,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9686,
+       "upper": 9699,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9560,
+       "upper": 9603,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8455,
+       "upper": 8475,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8450,
+       "upper": 8455,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10387,
+       "upper": 10399,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10199,
+       "upper": 10231,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8268,
+       "upper": 8294,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8263,
+       "upper": 8274,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8230,
+       "upper": 8265,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8225,
+       "upper": 8245,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10387,
+       "upper": 10400,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10193,
+       "upper": 10219,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9577,
+       "upper": 9584,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9635,
+       "upper": 9643,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8986,
+       "upper": 8999,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9029,
+       "upper": 9052,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8158,
+       "upper": 8167,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8202,
+       "upper": 8209,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10009,
+       "upper": 10012,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9895,
+       "upper": 9927,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8223,
+       "upper": 8260,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8218,
+       "upper": 8240,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8161,
+       "upper": 8164,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8214,
+       "upper": 8261,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8493,
+       "upper": 8512,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8373,
+       "upper": 8382,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9972,
+       "upper": 9995,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9874,
+       "upper": 9886,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9125,
+       "upper": 9139,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9043,
+       "upper": 9069,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10004,
+       "upper": 10013,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10072,
+       "upper": 10104,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9702,
+       "upper": 9705,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9573,
+       "upper": 9578,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8815,
+       "upper": 8820,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8642,
+       "upper": 8653,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9559,
+       "upper": 9562,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9617,
+       "upper": 9644,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10340,
+       "upper": 10349,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10206,
+       "upper": 10213,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8959,
+       "upper": 9004,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8954,
+       "upper": 8984,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9441,
+       "upper": 9459,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9342,
+       "upper": 9352,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8643,
+       "upper": 8678,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8638,
+       "upper": 8658,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9948,
+       "upper": 9972,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9770,
+       "upper": 9793,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10189,
+       "upper": 10195,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10092,
+       "upper": 10101,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8975,
+       "upper": 9004,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8821,
+       "upper": 8870,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9693,
+       "upper": 9693,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9558,
+       "upper": 9586,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8345,
+       "upper": 8364,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8243,
+       "upper": 8254,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8998,
+       "upper": 8999,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9028,
+       "upper": 9070,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8975,
+       "upper": 8991,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8815,
+       "upper": 8846,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8971,
+       "upper": 8971,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9025,
+       "upper": 9039,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9920,
+       "upper": 9947,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9782,
+       "upper": 9817,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8597,
+       "upper": 8600,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8401,
+       "upper": 8446,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8702,
+       "upper": 8713,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8580,
+       "upper": 8590,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9999,
+       "upper": 10003,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9875,
+       "upper": 9905,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9417,
+       "upper": 9426,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9280,
+       "upper": 9295,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9457,
+       "upper": 9467,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9333,
+       "upper": 9357,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8633,
+       "upper": 8693,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8628,
+       "upper": 8673,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10437,
+       "upper": 10471,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10280,
+       "upper": 10294,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 10451,
+       "upper": 10472,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10282,
+       "upper": 10331,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8964,
+       "upper": 9000,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9035,
+       "upper": 9071,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8193,
+       "upper": 8229,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8188,
+       "upper": 8209,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8969,
+       "upper": 9019,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8830,
+       "upper": 8841,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9143,
+       "upper": 9154,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9044,
+       "upper": 9074,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9971,
+       "upper": 9971,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9778,
+       "upper": 9790,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8853,
+       "upper": 8857,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8664,
+       "upper": 8675,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9721,
+       "upper": 9723,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9591,
+       "upper": 9631,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 8995,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9036,
+       "upper": 9065,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9976,
+       "upper": 9993,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9888,
+       "upper": 9907,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9570,
+       "upper": 9575,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9635,
+       "upper": 9662,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8189,
+       "upper": 8218,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8184,
+       "upper": 8198,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10272,
+       "upper": 10319,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10267,
+       "upper": 10299,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9616,
+       "upper": 9653,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9482,
+       "upper": 9491,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8972,
+       "upper": 9005,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8967,
+       "upper": 8985,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9689,
+       "upper": 9718,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9576,
+       "upper": 9593,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8493,
+       "upper": 8522,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8391,
+       "upper": 8410,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9559,
+       "upper": 9599,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9618,
+       "upper": 9632,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8963,
+       "upper": 8990,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9026,
+       "upper": 9043,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9210,
+       "upper": 9237,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9108,
+       "upper": 9141,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9996,
+       "upper": 10018,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9887,
+       "upper": 9917,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8364,
+       "upper": 8375,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8433,
+       "upper": 8473,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 10006,
+       "upper": 10022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9877,
+       "upper": 9928,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8383,
+       "upper": 8397,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8427,
+       "upper": 8435,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9431,
+       "upper": 9464,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9342,
+       "upper": 9380,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9934,
+       "upper": 9960,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9768,
+       "upper": 9799,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8508,
+       "upper": 8512,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8389,
+       "upper": 8419,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8401,
+       "upper": 8429,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8227,
+       "upper": 8284,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8597,
+       "upper": 8601,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8404,
+       "upper": 8442,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 9337,
+       "upper": 9382,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9332,
+       "upper": 9362,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10334,
+       "upper": 10378,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10329,
+       "upper": 10358,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 8188,
+       "upper": 8196,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8214,
+       "upper": 8220,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9179,
+       "upper": 9201,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9245,
+       "upper": 9250,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8967,
+       "upper": 9020,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8814,
+       "upper": 8829,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8997,
+       "upper": 9017,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8831,
+       "upper": 8839,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 9506,
+       "upper": 9525,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9357,
+       "upper": 9389,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_commit",
+     {
+      "l_commitdate": {
+       "lower": 8875,
+       "upper": 8900,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8720,
+       "upper": 8740,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8269,
+       "upper": 8320,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8264,
+       "upper": 8300,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8199,
+       "upper": 8228,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8194,
+       "upper": 8208,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 8955,
+       "upper": 9022,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 8950,
+       "upper": 9002,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "early_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9550,
+       "upper": 9593,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9621,
+       "upper": 9642,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "late_receipt",
+     {
+      "l_receiptdate": {
+       "lower": 9376,
+       "upper": 9377,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 9292,
+       "upper": 9320,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ],
+    [
+     "match",
+     {
+      "l_receiptdate": {
+       "lower": 10332,
+       "upper": 10365,
+       "lower_closed": true,
+       "upper_closed": true
+      },
+      "l_shipdate": {
+       "lower": 10327,
+       "upper": 10345,
+       "lower_closed": true,
+       "upper_closed": true
+      }
+     }
+    ]
+   ]
+  }
+ },
+ "adaptations": "DATE columns stored as INT32 days since 1970-01-01; DECIMAL as DOUBLE; row groups of 50,000 rows written by pyarrow (default snappy)"
+}
