@@ -1,0 +1,39 @@
+{
+  "experiment": "controlled_row_group_count",
+  "total_rows_per_dataset": 6250000,
+  "seed": 71,
+  "budget_bytes": 98304,
+  "repeats": 5,
+  "queries_per_repeat": 8,
+  "datasets": [
+    {
+      "label": "RG-25",
+      "path": "data/row-group-study/RG-25.parquet",
+      "row_groups": 25,
+      "file_bytes": 466916779,
+      "sha256": "9b49ceb072bf7c6279d0f0b74c993c5ca2f01bfdd91489e5debe45f10e5790c1"
+    },
+    {
+      "label": "RG-50",
+      "path": "data/row-group-study/RG-50.parquet",
+      "row_groups": 50,
+      "file_bytes": 525716844,
+      "sha256": "665d47cb7aadc5ccdd9f7d2bab33809a15f5c8d36df3075d6e7c41b746585df4"
+    },
+    {
+      "label": "RG-100",
+      "path": "data/row-group-study/RG-100.parquet",
+      "row_groups": 100,
+      "file_bytes": 518442667,
+      "sha256": "41ad7cabe96f6a9fddcbcf4e268daf9b7d724fb804a16c1c97c7d738d5227c83"
+    },
+    {
+      "label": "RG-250",
+      "path": "data/row-group-study/RG-250.parquet",
+      "row_groups": 250,
+      "file_bytes": 512363481,
+      "sha256": "96a891ffe3fa1926c96e5167aac51669f96bd1a249095319084b54ec401850fa"
+    }
+  ],
+  "seconds": 289.6797165789976
+}

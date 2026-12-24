@@ -1,0 +1,14 @@
+{
+  "summary.csv": "fb2d9150482062679a43d2e3b74147465f5697caace7e1a9a65962fe0515a94b",
+  "latency.png": "d8b1cd9361d8614e1539e7ee9fc0e37d0198bede5a8e094ef08a3ffaeb2de4d1",
+  "repetitions.csv": "31402ed4057b4ce43c25f78905b85eecee36f1a55a3d69f42e410a3179153aee",
+  "tests.txt": "65e1f435df702005eff2f289dfeeee7f8d222aa8b2b9d3a749357f0766caf323",
+  "builds.csv": "ec604b146689ec3b5f52f62103b3ae8879366e4e0b84bac447df1b5cf275c125",
+  "raw.json": "d48f5ac55fbb1dd59bac16a6ab1632df8543fc772d2c897d01dee10a9f441ba3",
+  "adaptive_recovery.png": "6a0f0fc43de920279cafd05818f8abeb90c89b07ecefae995dc7bd259e173232",
+  "execution.log": "4031dadf97b93c897d1bb79a0144e3518327d9a1ab830d0c8b11bd196dba60ca",
+  "manifest.json": "bb165b54a82dfc6d86febae24eba7dff2029ae81efb92deccf62edc56414c58c",
+  "pruning.png": "afb5b19e05514afca39c2ca07f7358d256300a424af337a87bf85836093f444f",
+  "queries.csv": "75b097dc014f1fdf43e7044e026d1d40e645339899b3deefbc0229b0ba3ff3f5",
+  "FINDINGS.md": "34b0de1d6868bd4a4aee4b19b7e1c68f314a1d3961e89e38349af43b0e94f6ee"
+}

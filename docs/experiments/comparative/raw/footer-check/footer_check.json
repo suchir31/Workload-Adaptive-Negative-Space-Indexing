@@ -1,0 +1,30 @@
+{
+ "static_pooled": {
+  "p50_ms": 5.689000000000277,
+  "pruning_pct": 86.75,
+  "peak_charged": 10272,
+  "reader_pool_bytes_max": 0,
+  "samples": 300
+ },
+ "static_unpooled": {
+  "p50_ms": 8.749311999999065,
+  "pruning_pct": 86.75,
+  "peak_charged": 10272,
+  "reader_pool_bytes_max": 0,
+  "samples": 300
+ },
+ "adaptive_default": {
+  "p50_ms": 8.355562499999802,
+  "pruning_pct": 89.63333333333334,
+  "peak_charged": 47334,
+  "reader_pool_bytes_max": 296,
+  "samples": 300
+ },
+ "adaptive_r075": {
+  "p50_ms": 16.542875499999887,
+  "pruning_pct": 0.38333333333333336,
+  "peak_charged": 98084,
+  "reader_pool_bytes_max": 71546,
+  "samples": 300
+ }
+}

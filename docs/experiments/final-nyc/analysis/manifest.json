@@ -1,0 +1,101 @@
+{
+  "sources_sha256": {
+    "results/final-nyc-taxi/summary.csv": "fb2d9150482062679a43d2e3b74147465f5697caace7e1a9a65962fe0515a94b",
+    "results/final-nyc-taxi/repetitions.csv": "31402ed4057b4ce43c25f78905b85eecee36f1a55a3d69f42e410a3179153aee",
+    "results/final-nyc-taxi/builds.csv": "ec604b146689ec3b5f52f62103b3ae8879366e4e0b84bac447df1b5cf275c125",
+    "results/final-nyc-taxi/raw.json": "d48f5ac55fbb1dd59bac16a6ab1632df8543fc772d2c897d01dee10a9f441ba3",
+    "results/final-nyc-taxi/artifacts_sha256.json": "e8067a22e54616ca995725bf00367a3c12b3eaf4d52b8aea2a1033dc0dd4ef1a",
+    "results/final-nyc-taxi/manifest.json": "bb165b54a82dfc6d86febae24eba7dff2029ae81efb92deccf62edc56414c58c",
+    "results/final-nyc-taxi/queries.csv": "75b097dc014f1fdf43e7044e026d1d40e645339899b3deefbc0229b0ba3ff3f5",
+    "results/performance-20261204/summary.csv": "84a09c38fef8a2b7afebbf8a6ad855b0714baf974c373a10b0d901f5d6b354f0",
+    "results/performance-20261204/builds.csv": "fbf3dff019a1817a8a52066cba8116678f6716f59ca5f03a351e0a7ade9be0ae",
+    "results/performance-20261204/manifest.json": "841a69cadceb58245571143bbb72ba5dc623389ad730c3c5b6c20fc20bb914e1",
+    "results/performance-20261204/queries.csv": "12b6c17f93f685d7d73ee4047561868492f79c6dec3e3a8e5a9cdad6ba159c3e",
+    "examples/final_nyc_taxi.py": "f39fc51b1e7f57675d4d2cac40eb8485268e79ce3398c7d9dc7611f252521d20",
+    "examples/performance_benchmark.py": "2406dc3ecb28515acf5b93ca760293542dbfb365ea34ccadd0c72f2508a44a90"
+  },
+  "core_sha256": {
+    "certskip/predicates.py": "aa93b9f42c90633cd4d0012e384c99a3c379b457529a34961e98acbd462c9cdc",
+    "certskip/_native.cpython-39-darwin.so": "dc620589a46dc4ae9d0e72ef4fb239911545254e43460977c5dd8bd4bd596784",
+    "certskip/session.py": "85f8de8b7eca373b47899beddffba549da76ea53e0dd1efe087d0d908e984b70",
+    "certskip/__init__.py": "0a39901049b795f8285a28ec8771bdd693d04bdbf1b0d549e49c891f61be9831",
+    "certskip/engine.py": "a4f848ba5dc42d3a888091fe80941a995eecb1af22ca9c024ebe3098d2b47d68",
+    "certskip/experiments.py": "84fc3a68c567b6c06623b88c0d5d609b1186dddf3c79129990efaaa3e1687ea1",
+    "certskip/cli.py": "c45f0f98a4d074ca2acd128a59268d72bf72e46d79badb97eea31c8feff6f17f",
+    "certskip/storage.py": "0ccbc16c84d1cb179329b568c0231478a968df0ecb89e5611af63de5e1949855",
+    "certskip/candidates.py": "671f37fa575831c1803b4e6fad7e3bb1defc947e7ac67c20b16a436ffa036634",
+    "certskip/sysmetrics.py": "6d6456b7c42fddb29e105455f95c182175ec64747da9dab5d4531556ac2396b9",
+    "certskip/phase3.py": "d1aa10ff64d496193707957cf6b43f257158e129294c8b494c90892fd531ee0c",
+    "certskip/optimized.py": "5fb5237332dfae3e5cb73430510ba9dc8ed6b57800f367a25c0945499a5ed4bd",
+    "certskip/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "cpp/fast_engine.cpp": "65e05fb8d398626c466408eda4b07e4ffc7b9842e7ec7017f87d1a8856f15678",
+    "cpp/reader.hpp": "695fd300a3d17530651e03f9bd5c68fb02d365e5e70f8573ba5ffca194a6e89d",
+    "cpp/pruning.cpp": "c51c2b1d700fcb8dcfcd51c56853b8df33f96bd0e18603e7951cb6c6a10c691b",
+    "cpp/model.hpp": "e07e3945195347a3cfdbb16e23715ce6e3e1e297e94b375e55d98b0105c5405a",
+    "cpp/parquet_reader.cpp": "fde0a27fe94b11d2d39ef987bebc65272ffd4291bed48037716b7f217be347c0",
+    "cpp/fast_engine.hpp": "eaf6375988942e8ed4bb52a3a2e90b9a22b3a3a024d82eed66678c0e597ff208",
+    "cpp/bindings.cpp": "dd32d94933d50e82e62ea304f3a63de59f2c0c1ce96cb767d04062b5a124ca3b",
+    "cpp/certificate.cpp": "6cd7b2a5af64a220f6d87f3dc5e2eaa9447945432cd2034b792573df5781ace8",
+    "cpp/selector.cpp": "a9b4a2e27cbd2f723569f1918f661f7800ae041fbec3b7e3e850eb10071c7e24",
+    "cpp/tests/core_tests.cpp": "53d28faa482b5d805f57daee5f3170eff8354b356ec9d836a153b02fc08d43d3"
+  },
+  "core_and_sources_unchanged": true,
+  "source_environments": {
+    "results/final-nyc-taxi": {
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+      "duckdb": "1.4.5",
+      "pyarrow": "19.0.1",
+      "repeats": 5,
+      "budget": null,
+      "budgets": [
+        32768,
+        98304
+      ]
+    },
+    "results/performance-20261204": {
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "python": "3.9.6",
+      "duckdb": "1.4.5",
+      "pyarrow": "19.0.1",
+      "repeats": 5,
+      "budget": 98304,
+      "budgets": null
+    }
+  },
+  "script_sha256": "b56c66a4817b6cebfc348ea83626d58f37beb3af1c104245ecd9952b7e44a96b",
+  "analysis_environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "matplotlib": "3.9.4"
+  },
+  "command": "MPLCONFIGDIR=/tmp/certskip-mpl .venv/bin/python -m examples.final_research_analysis --output /tmp/certskip-research-verified",
+  "definitions": {
+    "units": "Input seconds, output latency milliseconds; build and cumulative times seconds",
+    "p50": "statistics.median",
+    "p25_p75": "numpy.quantile linear interpolation",
+    "p95": "Preserves source convention: NYC sorted[floor(.95*(n-1))]; synthetic sorted[round(.95*(n-1))]. Not interpolation.",
+    "standard_deviation": "Sample SD (ddof=1); individual query SD includes workload heterogeneity, not uncertainty of independent repetitions.",
+    "errorbars": "Observed min/max of five repetition medians, centered on median of the five medians; not confidence intervals.",
+    "scatter_errorbars": "Min/max of five paired-by-repetition ratios of medians; marker is median of these ratios. CSV also gives pooled ratio of medians.",
+    "pairing": "Identical stage/dataset/budget/scenario/repetition/query ID; synthetic combined coverage paired with combined no_coverage on identical queries.",
+    "estimated_break_even": "ceil(mean build cost / positive mean saving) or ceil(mean build cost / positive difference of pooled medians); undefined for nonpositive savings.",
+    "observed_break_even": "First sequence position where cumulative baseline minus cumulative indexed execution >= build; sustained crossing additionally stays ahead through the observed horizon. mean_sequence averages matching positions across repeats; never concatenates repetitions.",
+    "refresh": "Already inside measured query seconds; reported separately, never added a second time.",
+    "repetitions": "Five repeated runs on one machine; not independent machines or datasets. Synthetic has one build measurement, not five.",
+    "comparison_scope": "NYC final session separate from historical Mac execution study; no WSL2 timing included."
+  },
+  "missing_or_limited": [
+    "Synthetic build variability unrecorded (one build per dataset).",
+    "Synthetic individual repetition horizon is only eight queries; extrapolated break-even is not observed.",
+    "No cold-read or physical I/O data used. No confidence intervals or exact pruning threshold inferred.",
+    "Query result hashes are not stored; correctness is inherited from original run flags, not re-executed.",
+    "Primary synthetic doc snapshot omits queries.csv; full raw data exists in results/performance-20261204."
+  ],
+  "verified_summary_values": 216,
+  "nyc_timed_rows": 20800,
+  "synthetic_timed_rows": 3040,
+  "benchmarks_rerun": false
+}

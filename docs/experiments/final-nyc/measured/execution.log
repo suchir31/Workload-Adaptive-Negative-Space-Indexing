@@ -1,0 +1,45 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+1 32768 high done 1.6 s
+1 98304 partial done 9.8 s
+1 32768 shift done 23.8 s
+1 32768 zero done 38.0 s
+1 98304 shift done 53.2 s
+1 98304 high done 54.8 s
+1 98304 zero done 69.1 s
+1 32768 partial done 77.5 s
+2 98304 zero done 92.0 s
+2 32768 zero done 106.3 s
+2 98304 partial done 115.9 s
+2 32768 partial done 126.6 s
+2 32768 shift done 140.2 s
+2 98304 shift done 152.9 s
+2 32768 high done 154.4 s
+2 98304 high done 155.7 s
+3 98304 high done 157.1 s
+3 32768 shift done 170.7 s
+3 98304 partial done 178.3 s
+3 98304 shift done 191.4 s
+3 98304 zero done 203.6 s
+3 32768 high done 204.9 s
+3 32768 zero done 216.9 s
+3 32768 partial done 224.0 s
+4 98304 zero done 237.0 s
+4 32768 partial done 244.2 s
+4 32768 zero done 256.7 s
+4 32768 high done 258.3 s
+4 98304 partial done 265.5 s
+4 32768 shift done 280.4 s
+4 98304 high done 281.9 s
+4 98304 shift done 302.1 s
+5 98304 shift done 317.9 s
+5 98304 high done 319.5 s
+5 32768 high done 321.0 s
+5 32768 zero done 335.1 s
+5 32768 partial done 343.1 s
+5 98304 zero done 357.7 s
+5 32768 shift done 373.9 s
+5 98304 partial done 382.1 s
+DONE 20800 verified timed queries

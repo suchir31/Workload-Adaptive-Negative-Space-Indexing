@@ -1,0 +1,40 @@
+{
+  "arguments": {
+    "output": "results/phase-d-budget-8kb",
+    "data_dir": "data/phase3-scale-final",
+    "repeats": 5,
+    "budget": 8192,
+    "include_5gb": false
+  },
+  "seconds": 321.33626720900065,
+  "platform": {
+    "platform": "linux",
+    "platform_detail": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_count": 8,
+    "io_counters": {
+      "physical_read_bytes": 8728641536,
+      "physical_write_bytes": 356352,
+      "logical_read_bytes": 194713658071,
+      "logical_write_bytes": 330389,
+      "pageins": 0,
+      "phys_footprint_bytes": 457490432,
+      "peak_rss_bytes": 722350080,
+      "physical_read_supported": true,
+      "logical_read_supported": true
+    },
+    "drop_caches_writable": false,
+    "cache_control_note": "Linux supports /proc/self/io read_bytes (physical) and rchar (logical), posix_fadvise(POSIX_FADV_DONTNEED) hints, and /proc/sys/vm/drop_caches when privileged."
+  },
+  "linux_drop_caches": {
+    "supported": false,
+    "dropped": false,
+    "method": "unprivileged_linux",
+    "reason": "[Errno 13] Permission denied: '/proc/sys/vm/drop_caches'"
+  },
+  "source_sha256": {
+    "certskip/phase3.py": "d1aa10ff64d496193707957cf6b43f257158e129294c8b494c90892fd531ee0c",
+    "certskip/sysmetrics.py": "6d6456b7c42fddb29e105455f95c182175ec64747da9dab5d4531556ac2396b9",
+    "examples/phase3_scalability.py": "3a842d372fad2a4c1b0d0553c45e59c30f0b6211a0567f1cab65947c4a2b4917"
+  }
+}
